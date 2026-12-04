@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ic_launcher_background">#FFFFFF</color>
+    <!-- The dark tile of the AmbiBack icon -->
+    <color name="ic_launcher_background">#0E1014</color>
+    <!-- Same as BgLight / BgDark in ui/theme/Color.kt: the window before Compose draws -->
+    <color name="window_background">#F3F4F6</color>
 </resources>

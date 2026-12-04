@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The TV of the app icon as one shape, for themed icons (Android 13 and later) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3"
+        android:strokeLineJoin="round"
+        android:pathData="M32.5,36.9 H75.5 A3.1,3.1 0 0 1 78.6,40 V63.2 A3.1,3.1 0 0 1 75.5,66.3 H32.5 A3.1,3.1 0 0 1 29.4,63.2 V40 A3.1,3.1 0 0 1 32.5,36.9 Z" />
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M47.5,72.5 H60.5" />
+</vector>

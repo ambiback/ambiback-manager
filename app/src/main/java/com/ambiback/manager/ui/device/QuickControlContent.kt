@@ -35,7 +35,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -78,8 +77,9 @@ import com.ambiback.manager.R
 import com.ambiback.manager.data.model.DeviceConfig
 import com.ambiback.manager.data.model.DeviceStatus
 import com.ambiback.manager.data.model.LedMode
-import kotlinx.coroutines.launch
+import com.ambiback.manager.ui.theme.AppCard
 import kotlin.math.roundToInt
+import kotlinx.coroutines.launch
 
 private data class PresetInfo(
     @StringRes val label: Int,
@@ -286,8 +286,6 @@ private fun QuickControlForm(
             .padding(vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        status?.let { StatusCard(it) }
-
         ControlSection(title = stringResource(R.string.section_power)) {
             Row(
                 modifier = Modifier
@@ -437,6 +435,9 @@ private fun QuickControlForm(
             }
         }
 
+        // Diagnostic figures come after the controls: people open this screen to change the light.
+        status?.let { StatusCard(it) }
+
         claimKey?.let { DeviceKeyCard(it, snackbarHostState) }
 
         // Room for the snackbar so it never covers the last control.
@@ -481,7 +482,7 @@ private fun DeviceKeyCard(claimKey: String, snackbarHostState: SnackbarHostState
 
 @Composable
 private fun StatusCard(status: DeviceStatus) {
-    ElevatedCard(
+    AppCard(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp)
@@ -689,7 +690,7 @@ private fun ControlSection(
     title: String,
     content: @Composable () -> Unit
 ) {
-    ElevatedCard(
+    AppCard(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp)
@@ -715,7 +716,7 @@ private fun CollapsibleSection(
     var expanded by rememberSaveable { mutableStateOf(defaultExpanded) }
     val toggleLabel = stringResource(if (expanded) R.string.collapse else R.string.expand)
 
-    ElevatedCard(
+    AppCard(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp)

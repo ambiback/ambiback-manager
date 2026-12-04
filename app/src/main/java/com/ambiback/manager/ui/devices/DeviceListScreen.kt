@@ -31,14 +31,12 @@ import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Lan
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Router
+import androidx.compose.material.icons.filled.Tv
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Usb
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -81,9 +79,8 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.ambiback.manager.R
 import com.ambiback.manager.data.model.Device
 import com.ambiback.manager.data.model.LedMode
-import com.ambiback.manager.ui.theme.LedAmbient
-import com.ambiback.manager.ui.theme.LedOff
-import com.ambiback.manager.ui.theme.LedVideo
+import com.ambiback.manager.ui.theme.AppCard
+import com.ambiback.manager.ui.theme.LocalStatusColors
 import com.ambiback.manager.utils.IpValidation
 import kotlinx.coroutines.launch
 
@@ -381,10 +378,9 @@ private fun DeviceCard(
     onClick: () -> Unit,
     onForget: () -> Unit
 ) {
-    Card(
+    AppCard(
         onClick = onClick,
-        modifier = Modifier.fillMaxWidth(),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+        modifier = Modifier.fillMaxWidth()
     ) {
         Row(
             modifier = Modifier
@@ -392,12 +388,19 @@ private fun DeviceCard(
                 .padding(start = 16.dp, top = 12.dp, bottom = 12.dp, end = 4.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(
-                imageVector = Icons.Default.Router,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(32.dp)
-            )
+            // A TV, like the app icon: the controller sits behind one. Neutral, the row is the button.
+            Box(
+                modifier = Modifier
+                    .size(44.dp)
+                    .background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.small),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Tv,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
             Spacer(Modifier.width(16.dp))
 
             Column(modifier = Modifier.weight(1f)) {
@@ -424,11 +427,9 @@ private fun DeviceCard(
                         verticalAlignment = Alignment.CenterVertically,
                         modifier = Modifier.semantics(mergeDescendants = true) {}
                     ) {
-                        val dotColor = when (device.ledStatus) {
-                            LedMode.OFF -> LedOff
-                            LedMode.AMBIENT -> LedAmbient
-                            else -> LedVideo
-                        }
+                        // Lit or not; which mode it is, the text says.
+                        val status = LocalStatusColors.current
+                        val dotColor = if (device.ledStatus == LedMode.OFF) status.idle else status.ok
                         Box(
                             modifier = Modifier
                                 .size(8.dp)
@@ -486,7 +487,7 @@ private fun EmptyState(onScan: () -> Unit, onAddByIp: () -> Unit, modifier: Modi
         verticalArrangement = Arrangement.Center
     ) {
         Icon(
-            imageVector = Icons.Default.Router,
+            imageVector = Icons.Default.Tv,
             contentDescription = null,
             modifier = Modifier.size(72.dp),
             tint = MaterialTheme.colorScheme.onSurfaceVariant

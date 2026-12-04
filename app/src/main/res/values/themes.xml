@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Base application theme — window background only; Compose handles the rest -->
+    <!-- Only the window before the first frame; Compose draws the rest. The background is
+         the one of the first screen, so the app does not flash while it starts. -->
     <style name="Theme.AmbiBackManager" parent="android:Theme.Material.Light.NoActionBar">
-        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:windowBackground">@color/window_background</item>
     </style>
 </resources>

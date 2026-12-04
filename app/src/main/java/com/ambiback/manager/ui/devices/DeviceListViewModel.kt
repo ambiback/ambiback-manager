@@ -10,6 +10,9 @@ import com.ambiback.manager.utils.DeviceKeys
 import com.ambiback.manager.utils.IpValidation
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -94,10 +97,38 @@ class DeviceListViewModel @Inject constructor(
                 } else {
                     Log.w("DeviceListViewModel", "Startup scan failed", e)
                 }
+            }
+            try {
+                verifyUnanswered()
             } finally {
                 _uiState.update { it.copy(isScanning = false, scanComplete = true) }
             }
         }
+    }
+
+    /**
+     * Asks every saved device the broadcast did not reach directly. A controller in another
+     * subnet, typically one added by IP, never answers the broadcast and would be shown as
+     * "not found" although it works.
+     */
+    private suspend fun verifyUnanswered() = coroutineScope {
+        val pending = deviceMap.values.filter {
+            it.deviceKey in _uiState.value.unverifiedKeys && it.deviceIp.isNotBlank()
+        }
+        pending.map { saved ->
+            async {
+                repository.verifyDevice(saved.deviceIp).onSuccess { device ->
+                    // Another controller may have got this address meanwhile.
+                    if (device.deviceId == saved.deviceId) {
+                        addDevice(device)
+                        repository.saveDevice(device)
+                        _uiState.update {
+                            it.copy(unverifiedKeys = it.unverifiedKeys - saved.deviceKey - device.deviceKey)
+                        }
+                    }
+                }
+            }
+        }.awaitAll()
     }
 
     /**
