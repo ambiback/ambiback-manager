@@ -47,8 +47,8 @@ android {
         applicationId "com.ambiback.manager"
         minSdk 26
         targetSdk 34
-        versionCode 5
-        versionName "1.4"
+        versionCode 6
+        versionName "1.5"
         buildConfigField "long", "AP_PASSWORD_SEED", "${apPasswordSeed}L"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
@@ -166,7 +166,9 @@ tasks.register('buildAmbibackUi') {
 
     doLast {
         runCommand([npmExecutable, 'install'], ambibackUiCheckoutDir)
-        runCommand([npmExecutable, 'run', 'build'], ambibackUiCheckoutDir)
+        // The UI itself targets current browsers. Phones with Android 8-10 that never updated
+        // their WebView (Chrome 64-74) cannot parse that, so the copy for the app is lowered.
+        runCommand([npmExecutable, 'run', 'build', '--', '--target', 'chrome64'], ambibackUiCheckoutDir)
 
         if (!ambibackUiDistDir.exists()) {
             throw new GradleException("ambiback-ui build did not produce dist/: ${ambibackUiDistDir}")

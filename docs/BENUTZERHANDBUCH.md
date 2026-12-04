@@ -2,7 +2,7 @@
 
 [Zurück zur Projektübersicht](../README.de.md)
 
-Mit dem AmbiBack Manager finden, einrichten und steuern Sie AmbiBack-Controller von Ihrem Android-Gerät aus. Dieses Handbuch gilt für Version 1.4.
+Mit dem AmbiBack Manager finden, einrichten und steuern Sie AmbiBack-Controller von Ihrem Android-Gerät aus. Dieses Handbuch gilt für Version 1.5.
 
 Die aktuelle Version laden Sie auf der [Release-Seite](https://github.com/ambiback/ambiback-manager/releases/latest) herunter: Öffnen Sie dort die `.apk`-Datei auf Ihrem Telefon oder scannen Sie den QR-Code. Android fragt beim ersten Mal, ob Sie Apps aus dieser Quelle installieren dürfen.
 
@@ -39,7 +39,7 @@ Jede Karte zeigt Name, IP-Adresse, den aktuellen Modus (zum Beispiel „Ambient�
 Gespeicherte Geräte erscheinen sofort, auch bevor die Suche sie bestätigt hat:
 
 - **Unbestätigt**: Das Gerät ist gespeichert, die Suche läuft noch oder wurde nicht gestartet.
-- **Nicht gefunden**: Die letzte Suche hat das Gerät nicht gefunden. Es ist vermutlich aus, in einem anderen Netz, oder es antwortet nicht auf die Suche. Sie können es trotzdem öffnen.
+- **Nicht gefunden**: Das Gerät hat weder auf die Suche noch auf eine direkte Anfrage an seine Adresse geantwortet. Es ist vermutlich aus oder hat eine neue IP-Adresse bekommen. Sie können es trotzdem öffnen.
 
 ## Gerät per IP hinzufügen
 
@@ -73,9 +73,8 @@ Die Gerätesteuerung hat drei Reiter: **Steuerung**, **Erweitert** und **Webober
 
 ### Steuerung
 
-<img src="images/05-steuerung.png" width="300" alt="Reiter Steuerung mit Status, Ein/Aus, Modus, Helligkeit und Farbwahl">
+<img src="images/05-steuerung.png" width="300" alt="Reiter Steuerung mit Ein/Aus, Modus, Helligkeit und Farbwahl">
 
-- **Status**: WLAN-Signal in dBm, LED-Bildrate, Bildrate der Netzwerkdaten, freier Speicher und der Name des WLANs. Die Werte aktualisieren sich alle 5 Sekunden, solange dieser Reiter offen ist. Zum sofortigen Aktualisieren ziehen Sie die Seite nach unten.
 - **Ein/Aus**: schaltet die LEDs ein und aus. Eingeschaltet wird im darunter gewählten Modus.
 - **Modus**: **Ambient** für Farben und Szenen aus der App, **Video** für Bilddaten aus dem Netzwerk, zum Beispiel vom PC. Controller mit Kamera zeigen hier nur den Kameramodus.
 - **Helligkeit**: Gesamthelligkeit in Prozent.
@@ -101,7 +100,9 @@ Vor der ersten Flacker-Szene fragt die App nach, denn schnelles Flackern kann be
 
 <img src="images/08-flacker-warnung.png" width="300" alt="Warnung Flackerndes Licht mit den Knöpfen Abbrechen und Starten">
 
-Wurde das Gerät mit dieser App eingerichtet, steht unten zusätzlich der **Geräteschlüssel**. Mit **Anzeigen** sehen Sie ihn, mit **Kopieren** legen Sie ihn in die Zwischenablage.
+Unter den Szenen steht der **Status**: WLAN-Signal in dBm, LED-Bildrate, Bildrate der Netzwerkdaten, freier Speicher und der Name des WLANs. Die Werte aktualisieren sich alle 5 Sekunden, solange dieser Reiter offen ist. Zum sofortigen Aktualisieren ziehen Sie die Seite nach unten.
+
+Wurde das Gerät mit dieser App eingerichtet, steht darunter zusätzlich der **Geräteschlüssel**. Mit **Anzeigen** sehen Sie ihn, mit **Kopieren** legen Sie ihn in die Zwischenablage.
 
 ## Erweitert und Weboberfläche
 
@@ -149,7 +150,7 @@ Schließen Sie den Controller per USB-Kabel an das Telefon an. Die App öffnet d
 Prüfen Sie, ob Telefon und Controller im selben WLAN sind. Ein aktives VPN oder ein Gäste-WLAN kann die Suche blockieren. Sie können das Gerät dann direkt [per IP hinzufügen](#gerät-per-ip-hinzufügen).
 
 **Ein Gerät zeigt „Nicht gefunden“.**
-Öffnen Sie es trotzdem. Lädt die Steuerung, hat nur die Suche das Gerät verpasst. Lädt sie nicht, ist der Controller aus oder hat eine neue IP-Adresse bekommen. Dann suchen Sie neu oder fügen ihn mit der neuen Adresse hinzu.
+Die App fragt gespeicherte Geräte nach der Suche auch direkt an, zum Beispiel Controller in einem anderen Netz, die Sie per IP hinzugefügt haben. Antwortet ein Gerät auch darauf nicht, ist der Controller aus oder hat eine neue IP-Adresse bekommen. Dann suchen Sie neu oder fügen ihn mit der neuen Adresse hinzu.
 
 **Die Steuerung meldet, dass die Einstellungen nicht geladen werden konnten.**
 Tippen Sie auf **Erneut versuchen**. Hilft das nicht, erhöhen Sie in den Einstellungen das HTTP-Timeout.

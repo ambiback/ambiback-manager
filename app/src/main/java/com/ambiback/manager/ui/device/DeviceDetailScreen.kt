@@ -136,6 +136,8 @@ fun DeviceDetailScreen(
                     Tab(
                         selected = selectedTab == index,
                         onClick = { selectedTab = index },
+                        // Only the open tab carries the accent; the default colors all three.
+                        unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                         text = { Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis) }
                     )
                 }

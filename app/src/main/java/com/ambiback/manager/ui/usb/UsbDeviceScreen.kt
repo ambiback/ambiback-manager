@@ -81,8 +81,8 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.ambiback.manager.R
 import com.ambiback.manager.data.usb.UsbConnectionState
 import com.ambiback.manager.data.usb.UsbDeviceInfo
-import com.ambiback.manager.ui.theme.LedAmbient
-import com.ambiback.manager.ui.theme.LedVideo
+import com.ambiback.manager.ui.theme.AppCard
+import com.ambiback.manager.ui.theme.LocalStatusColors
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -438,17 +438,18 @@ private fun ConnectionStatusCard(
     state: UsbConnectionState,
     onOpenUsbSettings: () -> Unit = {}
 ) {
+    val status = LocalStatusColors.current
     val (label, dotColor, hint) = when (state) {
         is UsbConnectionState.Connected ->
-            Triple(stringResource(R.string.usb_connected, state.deviceName), LedAmbient, null)
+            Triple(stringResource(R.string.usb_connected, state.deviceName), status.ok, null)
         is UsbConnectionState.Reconnecting ->
             Triple(
-                stringResource(R.string.usb_reconnecting), LedVideo,
+                stringResource(R.string.usb_reconnecting), status.busy,
                 stringResource(R.string.usb_reconnecting_hint)
             )
         is UsbConnectionState.RequestingPermission ->
             Triple(
-                stringResource(R.string.usb_requesting), LedVideo,
+                stringResource(R.string.usb_requesting), status.busy,
                 stringResource(R.string.usb_requesting_hint)
             )
         is UsbConnectionState.Disconnected ->
@@ -457,10 +458,7 @@ private fun ConnectionStatusCard(
                 stringResource(R.string.usb_disconnected_hint)
             )
     }
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors   = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
-    ) {
+    AppCard(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(
                 verticalAlignment    = Alignment.CenterVertically,
@@ -497,7 +495,8 @@ private fun DeviceInfoCard(info: UsbDeviceInfo) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(top = 8.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)
+        // Sits inside a section card, so it takes the fill color to stand out from it.
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
     ) {
         Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             InfoRow(stringResource(R.string.usb_info_type), info.deviceType)
@@ -552,12 +551,13 @@ private fun PermissionExplanationCard(onGrantClick: () -> Unit) {
 
 @Composable
 private fun SectionCard(title: String, content: @Composable () -> Unit) {
-    Card(modifier = Modifier.fillMaxWidth()) {
+    AppCard(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
                 text  = title,
                 style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.primary
+                // Not the accent: that color is for things you can tap.
+                color = MaterialTheme.colorScheme.onSurface
             )
             HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
             content()
