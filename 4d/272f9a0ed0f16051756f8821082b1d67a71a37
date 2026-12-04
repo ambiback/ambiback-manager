@@ -1,0 +1,31 @@
+app/src/main/java/com/ambiback/manager/ui/device/FullControlWebView.kt
+  s_45037309813716::t_6c407af6fbc767 188,190
+app/src/main/assets/fullcontrol/assets/index-KKC0u4WE.css
+  s_45037309813716::t_d26ac108b53c1b 1
+app/src/main/assets/fullcontrol/device.js
+  s_45037309813716::t_d26ac108b53c1b 11,20
+app/src/main/assets/fullcontrol/index.html
+  s_45037309813716::t_d26ac108b53c1b 12-13
+app/src/main/assets/fullcontrol/assets/index-DDINb27O.js
+  s_45037309813716::t_d26ac108b53c1b 1-10
+docs/BENUTZERHANDBUCH.md
+  s_45037309813716::t_7e7f81e1817ee5 112
+app/src/main/assets/fullcontrol/next/index.html
+  s_45037309813716::t_76ea6cb432dc44 1-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4d272f9a0ed0f16051756f8821082b1d67a71a37",
+  "prompts": {},
+  "sessions": {
+    "s_45037309813716": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0b97a488-c6a4-461c-8f69-7487a2375bee",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Andre Lorbach <1675286+alorbach@users.noreply.github.com>"
+    }
+  }
+}
