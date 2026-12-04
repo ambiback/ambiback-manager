@@ -1,0 +1,25 @@
+README.de.md
+  s_45037309813716::t_a05ec27a925cac 13
+README.md
+  s_45037309813716::t_03ae8c51e9caee 13
+app/build.gradle
+  s_45037309813716::t_dbb7df57ee756b 50-51
+docs/BENUTZERHANDBUCH.md
+  s_45037309813716::t_20f1f144fb8483 5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d7c487b5a8c5254144cd44c7a8038f8bc83eedba",
+  "prompts": {},
+  "sessions": {
+    "s_45037309813716": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0b97a488-c6a4-461c-8f69-7487a2375bee",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Andre Lorbach <1675286+alorbach@users.noreply.github.com>"
+    }
+  }
+}
