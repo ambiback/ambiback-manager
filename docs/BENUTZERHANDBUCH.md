@@ -109,6 +109,7 @@ Wurde das Gerät mit dieser App eingerichtet, steht darunter zusätzlich der **G
 - **Erweitert** zeigt die vollständige AmbiBack-Oberfläche mit allen Einstellungen des Controllers. Die App gibt ihr den Geräteschlüssel automatisch mit.
 - **Weboberfläche** zeigt die Seite, die der Controller selbst ausliefert.
 
+<img src="images/15-erweitert.png" width="300" alt="Reiter Erweitert mit der Vorschau des Fernsehers, Modus und Helligkeit, unten die Reiter Licht, Fernseher, Live und Gerät">
 <img src="images/09-weboberflaeche.png" width="300" alt="Reiter Weboberfläche">
 
 Die Zurück-Taste Ihres Telefons blättert innerhalb dieser Seiten zurück. Erst auf der ersten Seite verlassen Sie das Gerät. Lädt eine Seite nicht, zeigt die App einen Hinweis mit **Erneut versuchen**.
