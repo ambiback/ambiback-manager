@@ -185,8 +185,9 @@ private fun injectClaimKey(view: WebView, deviceIp: String, claimKey: String?) {
     )
 }
 
+// embed=1: the web UI leaves out its own header, this screen already shows the device name.
 private fun fullControlUrl(deviceIp: String): String =
-    "$FULL_CONTROL_BASE_URL?device=$deviceIp"
+    "$FULL_CONTROL_BASE_URL?device=$deviceIp&embed=1"
 
 @Throws(IOException::class)
 private fun createBootstrappedIndexResponse(context: Context, deviceIp: String): WebResourceResponse {
