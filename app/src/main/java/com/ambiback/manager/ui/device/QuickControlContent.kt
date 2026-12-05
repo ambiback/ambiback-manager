@@ -33,6 +33,7 @@ import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -49,6 +50,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -238,6 +240,8 @@ private fun QuickControlForm(
     var pickedColor by remember { mutableStateOf(Color(1f, 0.5f, 0f)) }
     var pendingFlickerPreset by rememberSaveable { mutableStateOf<Int?>(null) }
     var flickerAcknowledged by rememberSaveable { mutableStateOf(false) }
+    var flickerDontAsk by rememberSaveable { mutableStateOf(false) }
+    val flickerWarning by viewModel.flickerWarning.collectAsState()
 
     fun busy(control: SendingControl) = control in sendingControls
 
@@ -250,7 +254,8 @@ private fun QuickControlForm(
 
     fun choosePreset(index: Int) {
         val preset = HEALTH_SCENES.getOrNull(index - HEALTH_PRESET_START)
-        if (preset?.flickers == true && !flickerAcknowledged) {
+        if (preset?.flickers == true && flickerWarning && !flickerAcknowledged) {
+            flickerDontAsk = false
             pendingFlickerPreset = index
         } else {
             applyPreset(index)
@@ -263,11 +268,32 @@ private fun QuickControlForm(
             onDismissRequest = { pendingFlickerPreset = null },
             icon = { Icon(Icons.Default.Warning, contentDescription = null) },
             title = { Text(stringResource(R.string.flicker_title)) },
-            text = { Text(stringResource(R.string.flicker_text, name)) },
+            text = {
+                Column {
+                    Text(stringResource(R.string.flicker_text, name))
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = 12.dp)
+                            .heightIn(min = 48.dp)
+                            .toggleable(
+                                value = flickerDontAsk,
+                                role = Role.Checkbox,
+                                onValueChange = { flickerDontAsk = it }
+                            ),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Checkbox(checked = flickerDontAsk, onCheckedChange = null)
+                        Spacer(Modifier.width(12.dp))
+                        Text(stringResource(R.string.flicker_dont_ask))
+                    }
+                }
+            },
             confirmButton = {
                 TextButton(onClick = {
                     pendingFlickerPreset = null
                     flickerAcknowledged = true
+                    if (flickerDontAsk) viewModel.setFlickerWarning(false)
                     applyPreset(index)
                 }) { Text(stringResource(R.string.flicker_start)) }
             },

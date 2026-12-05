@@ -64,6 +64,7 @@
     <string name="flicker_title">Flackerndes Licht</string>
     <string name="flicker_text">%1$s lässt die LEDs schnell flackern. Schnelles Flackern kann bei Menschen mit fotosensitiver Epilepsie Anfälle auslösen. Trotzdem starten?</string>
     <string name="flicker_start">Starten</string>
+    <string name="flicker_dont_ask">Nicht mehr fragen</string>
     <string name="expand">Aufklappen</string>
     <string name="collapse">Zuklappen</string>
     <string name="status_title">Status</string>
@@ -239,6 +240,8 @@
     <string name="theme_dark">Dunkel</string>
     <string name="setting_scan_on_startup">Beim Start scannen</string>
     <string name="setting_scan_on_startup_desc">Beim Öffnen der App automatisch nach Geräten suchen</string>
+    <string name="setting_flicker_warning">Vor flackernden Szenen warnen</string>
+    <string name="setting_flicker_warning_desc">Vor dem Start einer schnell flackernden Gesundheitsszene nachfragen</string>
     <string name="setting_http_timeout">HTTP-Timeout</string>
     <string name="setting_http_timeout_unit">s</string>
     <string name="setting_http_timeout_desc">Wartezeit für eine Geräteantwort (1–30)</string>

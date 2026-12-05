@@ -15,7 +15,8 @@ data class SettingsUiState(
     val themeMode: String = "system",
     val scanOnStartup: Boolean = true,
     val httpTimeoutSec: Int = 5,
-    val useDynamicColor: Boolean = false
+    val useDynamicColor: Boolean = false,
+    val flickerWarning: Boolean = true
 )
 
 @HiltViewModel
@@ -27,9 +28,10 @@ class SettingsViewModel @Inject constructor(
         settingsDataStore.themeMode,
         settingsDataStore.scanOnStartup,
         settingsDataStore.httpTimeoutSec,
-        settingsDataStore.useDynamicColor
-    ) { themeMode, scanOnStartup, httpTimeoutSec, useDynamicColor ->
-        SettingsUiState(themeMode, scanOnStartup, httpTimeoutSec, useDynamicColor)
+        settingsDataStore.useDynamicColor,
+        settingsDataStore.flickerWarning
+    ) { themeMode, scanOnStartup, httpTimeoutSec, useDynamicColor, flickerWarning ->
+        SettingsUiState(themeMode, scanOnStartup, httpTimeoutSec, useDynamicColor, flickerWarning)
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),
@@ -50,5 +52,9 @@ class SettingsViewModel @Inject constructor(
 
     fun setUseDynamicColor(enabled: Boolean) {
         viewModelScope.launch { settingsDataStore.setUseDynamicColor(enabled) }
+    }
+
+    fun setFlickerWarning(enabled: Boolean) {
+        viewModelScope.launch { settingsDataStore.setFlickerWarning(enabled) }
     }
 }

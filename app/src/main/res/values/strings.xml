@@ -68,6 +68,7 @@
     <string name="flicker_title">Flickering light</string>
     <string name="flicker_text">%1$s makes the LEDs flicker quickly. Fast flicker can trigger seizures in people with photosensitive epilepsy. Start it anyway?</string>
     <string name="flicker_start">Start</string>
+    <string name="flicker_dont_ask">Don’t ask again</string>
     <string name="expand">Expand</string>
     <string name="collapse">Collapse</string>
     <string name="status_title">Status</string>
@@ -248,6 +249,8 @@
     <string name="theme_dark">Dark</string>
     <string name="setting_scan_on_startup">Scan on startup</string>
     <string name="setting_scan_on_startup_desc">Automatically scan for devices when the app opens</string>
+    <string name="setting_flicker_warning">Warn before flickering scenes</string>
+    <string name="setting_flicker_warning_desc">Ask before starting a health scene that flickers quickly</string>
     <string name="setting_http_timeout">HTTP timeout</string>
     <string name="setting_http_timeout_unit">s</string>
     <string name="setting_http_timeout_desc">Seconds to wait for a device response (1–30)</string>
