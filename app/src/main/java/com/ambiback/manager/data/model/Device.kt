@@ -6,6 +6,9 @@ import com.google.gson.annotations.SerializedName
 /**
  * Device as announced via UDP discovery broadcast (port 1337).
  * Fields map directly to the JSON the ESP32 controller broadcasts.
+ *
+ * [deviceIp] is the address of the device's web server: the IP, followed by ":port" when the
+ * device does not use port 80 (a phone running AmbiBack Cam announces its port as `HttpPort`).
  */
 data class Device(
     @SerializedName("DeviceID") val deviceId: String,
@@ -14,7 +17,9 @@ data class Device(
     @SerializedName("DeviceIP") val deviceIp: String,
     @SerializedName("DeviceType") val deviceType: String,
     @SerializedName("DeviceVersion") val deviceVersion: String,
-    @SerializedName("LedStatus") val ledStatus: Int = 0
+    @SerializedName("LedStatus") val ledStatus: Int = 0,
+    /** Only in the announcement; afterwards the port is part of [deviceIp]. */
+    @SerializedName("HttpPort") val httpPort: String? = null
 ) {
     /** Unique app-side identity. DeviceID alone can collide between controllers. */
     val deviceKey: String get() = DeviceKeys.of(deviceMac, deviceId)

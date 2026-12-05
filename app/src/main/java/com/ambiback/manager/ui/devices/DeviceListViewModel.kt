@@ -175,7 +175,7 @@ class DeviceListViewModel @Inject constructor(
             _uiState.update { it.copy(error = "Device IP is required.") }
             return
         }
-        if (!IpValidation.isValidIp(normalizedIp)) {
+        if (!IpValidation.isValidAddress(normalizedIp)) {
             _uiState.update { it.copy(error = "Invalid IP address: $normalizedIp") }
             return
         }
