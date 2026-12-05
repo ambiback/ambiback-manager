@@ -47,6 +47,12 @@ Kennen Sie die IP-Adresse des Controllers (zum Beispiel aus Ihrem Router), wähl
 
 <img src="images/02-per-ip-hinzufuegen.png" width="300" alt="Dialog Controller per IP hinzufügen mit Fehlermeldung zur ungültigen Adresse">
 
+### Handy mit AmbiBack Cam
+
+Ein Handy, auf dem die App AmbiBack Cam läuft und bei dem die **Fernsteuerung** eingeschaltet ist, erscheint in der Geräteliste wie ein Kamera-Controller. Seine Adresse hat einen Port, zum Beispiel `192.168.0.20:8080`. Die Suche findet ihn von selbst. Fügen Sie das Handy per IP hinzu, geben Sie den Port mit ein; AmbiBack Cam zeigt die Adresse auf der Seite „Gerät“ an.
+
+<img src="images/16-ambiback-cam.png" width="300" alt="Steuerung eines Handys mit AmbiBack Cam, Adresse mit Port 8080">
+
 ## Neues Gerät einrichten
 
 Ein neuer oder zurückgesetzter Controller hat noch kein WLAN. Er öffnet dann einen eigenen Access Point. Bei einem bereits eingerichteten Controller öffnen Sie den Access Point am Gerät: die Taste 4 bis 7 Sekunden halten oder den Strom dreimal im Abstand weniger Sekunden einschalten.

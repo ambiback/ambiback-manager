@@ -9,6 +9,7 @@ import com.ambiback.manager.data.model.DeviceConfig
 import com.ambiback.manager.data.model.DeviceStatus
 import com.ambiback.manager.data.network.RetrofitFactory
 import com.ambiback.manager.data.network.UdpDiscoveryService
+import com.ambiback.manager.utils.IpValidation
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
 import java.net.ConnectException
@@ -74,7 +75,12 @@ class DeviceRepository @Inject constructor(
             deviceId = config.deviceId,
             deviceMac = config.deviceMac,
             deviceName = config.deviceName,
-            deviceIp = config.deviceIp.ifBlank { deviceIp },
+            // The device reports its IP only: keep the port it was reached on
+            deviceIp = if (IpValidation.isValidIp(config.deviceIp)) {
+                IpValidation.withPort(config.deviceIp.trim(), IpValidation.portOf(deviceIp))
+            } else {
+                deviceIp
+            },
             deviceType = config.deviceType,
             deviceVersion = config.deviceVersion,
             ledStatus = config.ledMode

@@ -317,7 +317,7 @@ private fun AddByIpDialog(
 
     fun submit() {
         focusManager.clearFocus()
-        if (IpValidation.isValidIp(ip.trim())) onSubmit(ip.trim()) else invalid = true
+        if (IpValidation.isValidAddress(ip.trim())) onSubmit(ip.trim()) else invalid = true
     }
 
     AlertDialog(
