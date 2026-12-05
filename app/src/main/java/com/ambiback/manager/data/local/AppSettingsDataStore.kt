@@ -28,6 +28,7 @@ class AppSettingsDataStore @Inject constructor(
     private val SCAN_ON_STARTUP   = booleanPreferencesKey("scan_on_startup")
     private val HTTP_TIMEOUT_SEC  = intPreferencesKey("http_timeout_sec")
     private val USE_DYNAMIC_COLOR = booleanPreferencesKey("use_dynamic_color")
+    private val FLICKER_WARNING   = booleanPreferencesKey("flicker_warning")
 
     /** "system" | "light" | "dark" */
     val themeMode: Flow<String> = context.appSettingsStore.data.map { prefs ->
@@ -49,6 +50,11 @@ class AppSettingsDataStore @Inject constructor(
         prefs[USE_DYNAMIC_COLOR] ?: false
     }
 
+    /** Whether to ask before starting a health scene that flickers. Default true. */
+    val flickerWarning: Flow<Boolean> = context.appSettingsStore.data.map { prefs ->
+        prefs[FLICKER_WARNING] ?: true
+    }
+
     suspend fun setThemeMode(mode: String) {
         context.appSettingsStore.edit { prefs -> prefs[THEME_MODE] = mode }
     }
@@ -63,5 +69,9 @@ class AppSettingsDataStore @Inject constructor(
 
     suspend fun setUseDynamicColor(enabled: Boolean) {
         context.appSettingsStore.edit { prefs -> prefs[USE_DYNAMIC_COLOR] = enabled }
+    }
+
+    suspend fun setFlickerWarning(enabled: Boolean) {
+        context.appSettingsStore.edit { prefs -> prefs[FLICKER_WARNING] = enabled }
     }
 }

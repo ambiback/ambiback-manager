@@ -6,6 +6,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ambiback.manager.R
+import com.ambiback.manager.data.local.AppSettingsDataStore
 import com.ambiback.manager.data.local.ClaimKeyStore
 import com.ambiback.manager.data.model.DeviceConfig
 import com.ambiback.manager.data.model.DeviceStatus
@@ -16,8 +17,10 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -52,6 +55,7 @@ data class DeviceDetailUiState(
 class DeviceDetailViewModel @Inject constructor(
     private val repository: DeviceRepository,
     private val claimKeyStore: ClaimKeyStore,
+    private val settings: AppSettingsDataStore,
     @ApplicationContext private val context: Context,
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {
@@ -61,6 +65,14 @@ class DeviceDetailViewModel @Inject constructor(
 
     private val _uiState = MutableStateFlow(DeviceDetailUiState())
     val uiState: StateFlow<DeviceDetailUiState> = _uiState.asStateFlow()
+
+    /** Ask before a flickering health scene; off once the user ticked "Don't ask again". */
+    val flickerWarning: StateFlow<Boolean> =
+        settings.flickerWarning.stateIn(viewModelScope, SharingStarted.Eagerly, true)
+
+    fun setFlickerWarning(enabled: Boolean) {
+        viewModelScope.launch { settings.setFlickerWarning(enabled) }
+    }
 
     private var statusPollJob: Job? = null
 

@@ -125,6 +125,13 @@ fun SettingsScreen(
                 onCheckedChange = { viewModel.setScanOnStartup(it) }
             )
 
+            SwitchListItem(
+                title = stringResource(R.string.setting_flicker_warning),
+                description = stringResource(R.string.setting_flicker_warning_desc),
+                checked = uiState.flickerWarning,
+                onCheckedChange = { viewModel.setFlickerWarning(it) }
+            )
+
             HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
 
             SettingsSectionHeader(text = stringResource(R.string.settings_section_network))
