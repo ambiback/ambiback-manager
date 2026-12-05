@@ -1,0 +1,25 @@
+app/src/main/assets/fullcontrol/device.js
+  s_039231c72aaed2::t_f79f001fdce9c1 11,20
+app/src/main/assets/fullcontrol/assets/index-3YDjM7iX.js
+  s_039231c72aaed2::t_f79f001fdce9c1 1-10
+app/src/main/assets/fullcontrol/index.html
+  s_039231c72aaed2::t_f79f001fdce9c1 1-18
+app/src/main/assets/fullcontrol/assets/index-DnefMsL_.css
+  s_039231c72aaed2::t_f79f001fdce9c1 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "82694ce24edc231a5a060376ad0dfac015ba084a",
+  "prompts": {},
+  "sessions": {
+    "s_039231c72aaed2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "15d126e1-583b-45a4-aa33-f08a7391081a",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Andre Lorbach <1675286+alorbach@users.noreply.github.com>"
+    }
+  }
+}
