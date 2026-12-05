@@ -28,4 +28,16 @@ class ClaimKeysTest {
         assertFalse(ClaimKeys.isValid("a".repeat(33)))
         assertFalse(ClaimKeys.isValid("';alert(1);//" + "a".repeat(19)))
     }
+
+    @Test
+    fun isTyped_acceptsAPhoneKey() {
+        assertTrue(ClaimKeys.isTyped("Wohnzimmer7"))
+        assertTrue(ClaimKeys.isTyped("a".repeat(32)))
+        assertFalse(ClaimKeys.isTyped(null))
+        assertFalse(ClaimKeys.isTyped(""))
+        assertFalse(ClaimKeys.isTyped("a".repeat(33)))
+        assertFalse(ClaimKeys.isTyped("a b"))
+        assertFalse(ClaimKeys.isTyped("a&claimkey=b"))
+        assertFalse(ClaimKeys.isTyped("schlüssel"))
+    }
 }

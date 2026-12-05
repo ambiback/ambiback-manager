@@ -53,6 +53,20 @@ Ein Handy, auf dem die App AmbiBack Cam läuft und bei dem die **Fernsteuerung**
 
 <img src="images/16-ambiback-cam.png" width="300" alt="Steuerung eines Handys mit AmbiBack Cam, Adresse mit Port 8080">
 
+Die Ansicht **Steuerung** schaltet das Licht des Handys ein oder pausiert es und stellt die Helligkeit ein. Der Status zeigt den Akku, wie viele Lampen an sind, die Bilder pro Sekunde und das WLAN. Läuft AmbiBack Cam im freien Modus, steht dort auch, wann das Licht stoppt.
+
+Alles Weitere steht in der Ansicht **Erweitert**: Kamerabild und TV-Ecken, die Einstellungen der Kamera (Glättung, Belichtung, Schwelle „Fernseher aus“) und die **Lampen** des Handys. Lampen lassen sich dort ein- und ausschalten, entfernen, suchen und hinzufügen. Eine Hue Bridge oder ein Nanoleaf verlangt dabei wie gewohnt den Tastendruck am Gerät.
+
+<img src="images/18-ambiback-cam-lampen.png" width="300" alt="Lampen eines Handys in der Ansicht Erweitert">
+
+Das Handy ist nur erreichbar, solange dort das Licht läuft.
+
+#### Geräteschlüssel des Handys
+
+In AmbiBack Cam kann auf der Seite „Gerät“ ein Geräteschlüssel festgelegt werden. Dann fragt der Manager beim Öffnen des Handys einmal danach und merkt ihn sich. Ohne den Schlüssel zeigt der Manager nur Name und Status; Änderungen, das Kamerabild und die Lampen bleiben gesperrt. Ist am Handy kein Schlüssel festgelegt, kann es jeder im WLAN bedienen.
+
+<img src="images/17-ambiback-cam-schluessel.png" width="300" alt="Abfrage des Geräteschlüssels eines Handys">
+
 ## Neues Gerät einrichten
 
 Ein neuer oder zurückgesetzter Controller hat noch kein WLAN. Er öffnet dann einen eigenen Access Point. Bei einem bereits eingerichteten Controller öffnen Sie den Access Point am Gerät: die Taste 4 bis 7 Sekunden halten oder den Strom dreimal im Abstand weniger Sekunden einschalten.

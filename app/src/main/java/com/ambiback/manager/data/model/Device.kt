@@ -58,9 +58,15 @@ data class DeviceConfig(
     /** Current LED mode, see [LedMode]. */
     @SerializedName("ledmode") val ledMode: Int = LedMode.AMBIENT,
     /** Only camera controllers report this; used like the web UI to detect a camera. */
-    @SerializedName("cammode") val camMode: String? = null
+    @SerializedName("cammode") val camMode: String? = null,
+    /** "1" for a phone running AmbiBack Cam: no LEDs or firmware of its own, lamps and a battery instead. */
+    @SerializedName("phone") val phone: String? = null,
+    /** "1" when the device has a device key. A phone then needs it for every call but the status. */
+    @SerializedName("claimed") val claimed: String? = null
 ) {
     val hasCamera: Boolean get() = camMode != null
+    val isPhone: Boolean get() = phone == "1"
+    val needsKey: Boolean get() = isPhone && claimed == "1"
 }
 
 /**
@@ -76,7 +82,21 @@ data class DeviceStatus(
     @SerializedName("wifirssi") val wifiSignal: Int = 0,
     @SerializedName("ledfps") val fpsLedOut: Int = 0,
     @SerializedName("netfps") val fpsNetIn: Int = 0,
-    @SerializedName("freeheap") val freeHeap: Int = 0
+    @SerializedName("freeheap") val freeHeap: Int = 0,
+    // Only a phone running AmbiBack Cam reports the following
+    /** Battery charge in percent. */
+    @SerializedName("battery") val battery: Int? = null,
+    @SerializedName("charging") val charging: Int? = null,
+    /** "purchased", "trial" or "limited" (free mode: the light stops after a while). */
+    @SerializedName("license") val license: String? = null,
+    /** Seconds until the free mode stops the light. */
+    @SerializedName("sessionleft") val sessionLeft: Int? = null,
+    @SerializedName("trialdays") val trialDays: Int? = null,
+    /** Lamps the phone knows, and how many of them are switched on. */
+    @SerializedName("receivers") val receivers: Int? = null,
+    @SerializedName("receiverson") val receiversOn: Int? = null,
+    /** 1 while the camera pauses because the phone is too warm. */
+    @SerializedName("cooling") val cooling: Int? = null
 ) {
     /** The LED mode as a number, or null when the firmware reports a mode this app does not know. */
     val ledMode: Int? get() = LedMode.fromName(modeName)
