@@ -1,0 +1,60 @@
+app/src/main/java/com/ambiback/manager/utils/ClaimKeys.kt
+  s_039231c72aaed2::t_de8741faf5d267 18-25
+app/src/main/assets/fullcontrol/assets/index-DUpjZzpM.js
+  s_039231c72aaed2::t_1a6039dd44d348 1-10
+app/src/main/java/com/ambiback/manager/ui/device/FullControlWebView.kt
+  s_039231c72aaed2::t_de8741faf5d267 177,179
+app/src/test/java/com/ambiback/manager/data/model/DeviceJsonTest.kt
+  s_039231c72aaed2::t_de8741faf5d267 57-87
+app/src/main/java/com/ambiback/manager/data/network/RetrofitFactory.kt
+  s_039231c72aaed2::t_de8741faf5d267 28-40,45-48,52,85,90
+  s_039231c72aaed2::t_c421e0f041510f 41-44
+  s_039231c72aaed2::t_a45bb3703cafc1 94
+app/src/test/java/com/ambiback/manager/utils/ClaimKeysTest.kt
+  s_039231c72aaed2::t_de8741faf5d267 31-42
+app/src/main/java/com/ambiback/manager/data/network/DeviceApiService.kt
+  s_039231c72aaed2::t_de8741faf5d267 45-51
+docs/BENUTZERHANDBUCH.md
+  s_039231c72aaed2::t_b8a69471b8eb50 56-57,59,61-69
+  s_039231c72aaed2::t_7f93566eef2dc2 58,60
+app/src/main/assets/fullcontrol/assets/index-DbIJ3ywx.css
+  s_039231c72aaed2::t_1a6039dd44d348 1
+app/src/main/java/com/ambiback/manager/ui/device/QuickControlContent.kt
+  s_039231c72aaed2::t_7651905e87a895 482,491,500
+  s_039231c72aaed2::t_de8741faf5d267 43,162-169,343-349,480,555-641
+app/src/main/assets/fullcontrol/device.js
+  s_039231c72aaed2::t_1a6039dd44d348 11,20
+app/src/main/java/com/ambiback/manager/data/model/Device.kt
+  s_039231c72aaed2::t_de8741faf5d267 61-65,68-69,85-99
+app/src/main/res/values-de/strings.xml
+  s_039231c72aaed2::t_de8741faf5d267 105-117
+  s_039231c72aaed2::t_7651905e87a895 77
+app/src/main/java/com/ambiback/manager/data/repository/DeviceRepository.kt
+  s_039231c72aaed2::t_de8741faf5d267 103-118,123-126,135-138
+app/src/main/res/values/strings.xml
+  s_039231c72aaed2::t_7651905e87a895 81
+  s_039231c72aaed2::t_de8741faf5d267 111-126
+app/src/main/assets/fullcontrol/index.html
+  s_039231c72aaed2::t_1a6039dd44d348 1-18
+app/src/main/java/com/ambiback/manager/ui/device/DeviceDetailViewModel.kt
+  s_039231c72aaed2::t_de8741faf5d267 11-12,48-52,127-129,139-143,237-249,252-264,288,292-295
+  s_039231c72aaed2::t_c421e0f041510f 126,130-138,250-251,289-291
+app/src/main/assets/fullcontrol/icon.svg
+  s_039231c72aaed2::t_f6bce338bca18c 1-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "57aaf854ea94923eab44782bca2cb9e0ff696377",
+  "prompts": {},
+  "sessions": {
+    "s_039231c72aaed2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "15d126e1-583b-45a4-aa33-f08a7391081a",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Andre Lorbach <1675286+alorbach@users.noreply.github.com>"
+    }
+  }
+}
