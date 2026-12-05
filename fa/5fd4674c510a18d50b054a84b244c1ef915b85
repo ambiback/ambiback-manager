@@ -1,0 +1,41 @@
+app/src/main/java/com/ambiback/manager/ui/devices/DeviceListViewModel.kt
+  s_039231c72aaed2::t_3d42b020ab3e7c 178
+app/src/main/java/com/ambiback/manager/data/network/UdpDiscoveryService.kt
+  s_039231c72aaed2::t_3d42b020ab3e7c 166-167
+app/src/main/java/com/ambiback/manager/data/model/Device.kt
+  s_039231c72aaed2::t_3d42b020ab3e7c 9-11,20-22
+app/src/main/java/com/ambiback/manager/data/repository/DeviceRepository.kt
+  s_039231c72aaed2::t_3d42b020ab3e7c 78-83
+  s_039231c72aaed2::t_6dbe01d7ad5b7c 12
+app/src/test/java/com/ambiback/manager/utils/IpValidationTest.kt
+  s_039231c72aaed2::t_3d42b020ab3e7c 3,25-48
+app/src/test/java/com/ambiback/manager/data/network/UdpDiscoveryReceiveTest.kt
+  s_039231c72aaed2::t_6dbe01d7ad5b7c 89-102
+  s_039231c72aaed2::t_5a8c951ec4d359 103
+app/src/main/java/com/ambiback/manager/ui/devices/DeviceListScreen.kt
+  s_039231c72aaed2::t_3d42b020ab3e7c 320
+app/src/main/java/com/ambiback/manager/utils/IpValidation.kt
+  s_039231c72aaed2::t_3d42b020ab3e7c 18-46
+docs/BENUTZERHANDBUCH.md
+  s_039231c72aaed2::t_009d8a0496bc46 50-55
+app/src/main/java/com/ambiback/manager/ui/device/FullControlWebView.kt
+  s_039231c72aaed2::t_c20809c71385a5 159,226,228-229,232-237
+app/src/test/java/com/ambiback/manager/ui/device/RewriteDeviceParamTest.kt
+  s_039231c72aaed2::t_144475bd281ca6 17-29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fa5fd4674c510a18d50b054a84b244c1ef915b85",
+  "prompts": {},
+  "sessions": {
+    "s_039231c72aaed2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "15d126e1-583b-45a4-aa33-f08a7391081a",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Andre Lorbach <1675286+alorbach@users.noreply.github.com>"
+    }
+  }
+}
