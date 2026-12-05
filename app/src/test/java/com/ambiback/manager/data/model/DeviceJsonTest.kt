@@ -54,4 +54,35 @@ class DeviceJsonTest {
         val cam = gson.fromJson("""{"deviceid":"id2","ledmode":"3","cammode":"2"}""", DeviceConfig::class.java)
         assertTrue(cam.hasCamera)
     }
+
+    @Test
+    fun aPhoneReportsBatteryLampsAndKey() {
+        val config = gson.fromJson(
+            """{"devicetype":"AmbiBack_Cam_Phone_Controller","cammode":"2","phone":"1","claimed":"1"}""",
+            DeviceConfig::class.java
+        )
+        assertTrue(config.isPhone)
+        assertTrue(config.needsKey)
+        assertTrue(config.hasCamera)
+
+        val status = gson.fromJson(
+            """{"modestatus":"Cam","battery":"87","charging":"1","cooling":"0","license":"limited",
+               "sessionleft":"1578","receivers":"5","receiverson":"4"}""",
+            DeviceStatus::class.java
+        )
+        assertEquals(87, status.battery)
+        assertEquals(1, status.charging)
+        assertEquals("limited", status.license)
+        assertEquals(1578, status.sessionLeft)
+        assertEquals(5, status.receivers)
+        assertEquals(4, status.receiversOn)
+    }
+
+    @Test
+    fun aControllerWithAKeyIsNotAskedForIt() {
+        val config = gson.fromJson("""{"claimed":"1"}""", DeviceConfig::class.java)
+        assertFalse(config.isPhone)
+        assertFalse(config.needsKey)
+        assertNull(gson.fromJson("""{"modestatus":"Ambient"}""", DeviceStatus::class.java).battery)
+    }
 }

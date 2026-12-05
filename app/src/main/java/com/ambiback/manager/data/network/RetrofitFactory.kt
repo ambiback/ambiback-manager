@@ -25,9 +25,31 @@ class RetrofitFactory @Inject constructor(
     private val clientsByTimeout = ConcurrentHashMap<Int, OkHttpClient>()
     private val services = ConcurrentHashMap<Pair<String, Int>, DeviceApiService>()
 
+    /** Device keys of phones running AmbiBack Cam, by address: such a phone wants its key with every call. */
+    private val keys = ConcurrentHashMap<String, String>()
+
+    /** @param key null: no key is sent to [deviceIp] any more */
+    fun setKey(deviceIp: String, key: String?) {
+        if (key.isNullOrEmpty()) keys.remove(deviceIp) else keys[deviceIp] = key
+    }
+
+    private fun withKey(chain: okhttp3.Interceptor.Chain): okhttp3.Response {
+        val request = chain.request()
+        val url = request.url
+        val address = if (url.port == 80) url.host else "${url.host}:${url.port}"
+        val key = keys[address]
+        // Settings and status are open: read without the key, so it travels less often and a
+        // device that took over the address of the phone is recognised before it gets the key
+        val open = url.encodedPath.trimStart('/') in OPEN_PATHS
+        if (key == null || open || url.queryParameter("claimkey") != null) return chain.proceed(request)
+        val withKey = url.newBuilder().addQueryParameter("claimkey", key).build()
+        return chain.proceed(request.newBuilder().url(withKey).build())
+    }
+
     private fun clientFor(timeoutSec: Int): OkHttpClient =
         clientsByTimeout.getOrPut(timeoutSec) {
             OkHttpClient.Builder()
+                .addInterceptor(::withKey)
                 .connectTimeout(timeoutSec.toLong(), TimeUnit.SECONDS)
                 .readTimeout(timeoutSec.toLong(), TimeUnit.SECONDS)
                 .writeTimeout(timeoutSec.toLong(), TimeUnit.SECONDS)
@@ -60,13 +82,16 @@ class RetrofitFactory @Inject constructor(
     /** Drop cached HTTP clients for a forgotten device. */
     fun evict(deviceIp: String) {
         services.keys.filter { it.first == deviceIp }.forEach { services.remove(it) }
+        keys.remove(deviceIp)
     }
 
     fun evictAll() {
         services.clear()
+        keys.clear()
     }
 
     companion object {
+        private val OPEN_PATHS = setOf("getparamatersasjson", "getstatusasjson")
         private const val MAX_CACHED_SERVICES = 32
     }
 }

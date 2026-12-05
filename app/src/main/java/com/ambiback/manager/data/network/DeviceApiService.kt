@@ -42,4 +42,11 @@ interface DeviceApiService {
      */
     @GET("setparam")
     suspend fun setParam(@Query("param") param: String, @Query("value") value: Int)
+
+    /**
+     * A phone running AmbiBack Cam: answers 200 when [key] is its device key (or it has none),
+     * 403 otherwise.
+     */
+    @GET("checkkey")
+    suspend fun checkKey(@Query("claimkey") key: String): okhttp3.ResponseBody
 }

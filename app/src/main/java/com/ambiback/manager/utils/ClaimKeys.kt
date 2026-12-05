@@ -15,4 +15,12 @@ object ClaimKeys {
     }
 
     fun isValid(key: String?): Boolean = key != null && FORMAT.matches(key)
+
+    /**
+     * A key the user typed for a phone running AmbiBack Cam: letters and digits, as that app
+     * allows. Safe to put into a URL or a script as it is.
+     */
+    fun isTyped(key: String?): Boolean = key != null && TYPED.matches(key)
+
+    private val TYPED = Regex("^[0-9A-Za-z]{1,32}$")
 }

@@ -174,9 +174,9 @@ fun FullControlWebView(
     }
 }
 
-/** Hands the device key to the embedded UI. Only validated hex keys reach the script. */
+/** Hands the device key to the embedded UI. Only keys of letters and digits reach the script. */
 private fun injectClaimKey(view: WebView, deviceIp: String, claimKey: String?) {
-    if (!ClaimKeys.isValid(claimKey) || !view.url.orEmpty().startsWith(FULL_CONTROL_BASE_URL)) return
+    if (!ClaimKeys.isTyped(claimKey) || !view.url.orEmpty().startsWith(FULL_CONTROL_BASE_URL)) return
     view.evaluateJavascript(
         "try{var k=JSON.parse(localStorage.getItem('ambiback.claimKeys')||'{}');" +
             "k['http://$deviceIp']='$claimKey';" +

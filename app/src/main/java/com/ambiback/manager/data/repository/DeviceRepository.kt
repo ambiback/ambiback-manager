@@ -100,11 +100,30 @@ class DeviceRepository @Inject constructor(
         retrofitFactory.createService(deviceIp).setParam(param, value)
     }
 
+    /** Sends [key] with every later call to the phone at [deviceIp]; null stops that. */
+    fun useKey(deviceIp: String, key: String?) = retrofitFactory.setKey(deviceIp, key)
+
+    /**
+     * Whether [key] is the device key of the phone at [deviceIp].
+     * Success(false): the phone refused it. Failure: it could not be asked.
+     */
+    suspend fun checkKey(deviceIp: String, key: String): Result<Boolean> = try {
+        retrofitFactory.createService(deviceIp).checkKey(key).close()
+        Result.success(true)
+    } catch (e: retrofit2.HttpException) {
+        if (e.code() == 403) Result.success(false) else Result.failure(Exception(friendlyMessage(e), e))
+    } catch (e: Exception) {
+        Result.failure(Exception(friendlyMessage(e), e))
+    }
+
     private inline fun <T> runCatchingFriendly(block: () -> T): Result<T> =
         try {
             Result.success(block())
         } catch (e: Exception) {
-            Result.failure(Exception(friendlyMessage(e), e))
+            Result.failure(
+                if (e is retrofit2.HttpException && e.code() == 403) KeyRequiredException(context.getString(R.string.net_err_key))
+                else Exception(friendlyMessage(e), e)
+            )
         }
 
     private fun friendlyMessage(e: Throwable): String = when (e) {
@@ -114,3 +133,6 @@ class DeviceRepository @Inject constructor(
         else -> e.message?.takeIf { it.isNotBlank() } ?: context.getString(R.string.net_err_unknown)
     }
 }
+
+/** The device answered 403: it has a device key, and the call came without it or with a wrong one. */
+class KeyRequiredException(message: String) : Exception(message)

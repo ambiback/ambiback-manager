@@ -8,6 +8,8 @@ import androidx.lifecycle.viewModelScope
 import com.ambiback.manager.R
 import com.ambiback.manager.data.local.AppSettingsDataStore
 import com.ambiback.manager.data.local.ClaimKeyStore
+import com.ambiback.manager.data.repository.KeyRequiredException
+import com.ambiback.manager.utils.ClaimKeys
 import com.ambiback.manager.data.model.DeviceConfig
 import com.ambiback.manager.data.model.DeviceStatus
 import com.ambiback.manager.data.model.LedMode
@@ -43,6 +45,11 @@ data class DeviceDetailUiState(
     val sendingControls: Set<SendingControl> = emptySet(),
     val actionError: String? = null,
     val claimKey: String? = null,
+    /** A phone running AmbiBack Cam wants its device key: the user is asked for it. */
+    val keyNeeded: Boolean = false,
+    /** The key just typed was refused, or the phone could not be asked (then with the reason). */
+    val keyError: String? = null,
+    val keyChecking: Boolean = false,
     /** True while a manual refresh reloads config and status without clearing the form. */
     val isRefreshing: Boolean = false,
     /** Bumped on every status reply, so optimistic switch/chip state resyncs even if nothing changed. */
@@ -116,8 +123,24 @@ class DeviceDetailViewModel @Inject constructor(
     private suspend fun fetchConfig(keepLoadedOnError: Boolean = false): Boolean =
         repository.getConfig(deviceIp).fold(
             onSuccess = { config ->
-                val claimKey = claimKeyStore.get(config.deviceMac)
-                _uiState.update { it.copy(configState = UiState.Success(config), claimKey = claimKey) }
+                var claimKey = claimKeyStore.get(config.deviceMac)
+                var keyNeeded = false
+                if (config.needsKey) {
+                    // A phone wants the key with every call; the user may have changed it there
+                    val refused = claimKey != null && repository.checkKey(deviceIp, claimKey).getOrNull() == false
+                    if (refused) {
+                        runCatching { claimKeyStore.remove(config.deviceMac) }
+                        claimKey = null
+                    }
+                    repository.useKey(deviceIp, claimKey)
+                    keyNeeded = claimKey == null
+                } else {
+                    // No phone with a key (any more) at this address: it never gets one
+                    repository.useKey(deviceIp, null)
+                }
+                _uiState.update {
+                    it.copy(configState = UiState.Success(config), claimKey = claimKey, keyNeeded = keyNeeded)
+                }
                 true
             },
             onFailure = { e ->
@@ -211,6 +234,34 @@ class DeviceDetailViewModel @Inject constructor(
         repository.setParam(deviceIp, "setambienthealthintensity", floor)
     }
 
+    /** Checks the key the user typed with the phone and keeps it when it is right. */
+    fun submitKey(typed: String) {
+        val key = typed.trim()
+        val config = (_uiState.value.configState as? UiState.Success)?.data ?: return
+        if (_uiState.value.keyChecking) return
+        if (!ClaimKeys.isTyped(key)) {
+            _uiState.update { it.copy(keyError = context.getString(R.string.phone_key_wrong)) }
+            return
+        }
+        viewModelScope.launch {
+            _uiState.update { it.copy(keyChecking = true, keyError = null) }
+            val answer = repository.checkKey(deviceIp, key)
+            if (answer.getOrNull() == true) {
+                // Not kept when the phone's storage refuses: the key then works until the app closes
+                runCatching { claimKeyStore.put(config.deviceMac, key) }
+                repository.useKey(deviceIp, key)
+                _uiState.update { it.copy(keyChecking = false, keyNeeded = false, claimKey = key) }
+            } else {
+                val reason = answer.exceptionOrNull()?.message ?: context.getString(R.string.phone_key_wrong)
+                _uiState.update { it.copy(keyChecking = false, keyError = reason) }
+            }
+        }
+    }
+
+    fun dismissKey() {
+        _uiState.update { it.copy(keyNeeded = false, keyError = null) }
+    }
+
     fun clearActionError() {
         _uiState.update { it.copy(actionError = null) }
     }
@@ -234,7 +285,14 @@ class DeviceDetailViewModel @Inject constructor(
                 _uiState.update { it.copy(sendingControls = it.sendingControls - control) }
             }
             result.onFailure { e ->
-                _uiState.update { it.copy(actionError = e.message) }
+                // The key was set or changed on the phone meanwhile: ask for it instead of an error
+                val phone = (_uiState.value.configState as? UiState.Success)?.data?.isPhone == true
+                if (e is KeyRequiredException && phone) {
+                    repository.useKey(deviceIp, null)
+                    _uiState.update { it.copy(keyNeeded = true, keyError = null) }
+                } else {
+                    _uiState.update { it.copy(actionError = e.message) }
+                }
                 fetchStatus()
             }
             if (result.isSuccess && refreshStatus) {

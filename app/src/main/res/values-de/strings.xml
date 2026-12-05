@@ -74,6 +74,7 @@
     <string name="status_heap">Speicher</string>
     <string name="device_key_title">Geräteschlüssel</string>
     <string name="device_key_desc">Wird im Browser für Neustart, WPS und Firmware-Updates benötigt.</string>
+    <string name="device_key_desc_phone">In AmbiBack Cam am Handy festgelegt. Andere Apps brauchen ihn, um das Handy und seine Lampen zu ändern.</string>
     <string name="show">Anzeigen</string>
     <string name="hide">Verbergen</string>
     <string name="copy">Kopieren</string>
@@ -101,6 +102,19 @@
     <string name="net_err_host">Ungültige Geräteadresse.</string>
     <string name="net_err_unknown">Ein unerwarteter Fehler ist aufgetreten.</string>
     <string name="net_err_no_id">Der Controller unter %1$s hat keine gültige Geräte-ID geliefert.</string>
+    <string name="net_err_key">Der Geräteschlüssel fehlt oder ist falsch.</string>
+    <string name="phone_key_title">Geräteschlüssel nötig</string>
+    <string name="phone_key_text">Dieses Handy nimmt Änderungen nur mit seinem Geräteschlüssel an. Sie finden ihn in AmbiBack Cam auf der Seite „Gerät“.</string>
+    <string name="phone_key_label">Geräteschlüssel</string>
+    <string name="phone_key_confirm">Freischalten</string>
+    <string name="phone_key_wrong">Das ist nicht der Geräteschlüssel des Handys.</string>
+    <string name="phone_light_on">Licht an</string>
+    <string name="phone_light_paused">Licht pausiert</string>
+    <string name="status_battery">Akku</string>
+    <string name="status_lamps">Lampen an</string>
+    <string name="phone_free_left">Freier Modus: Das Licht stoppt in %1$d Min.</string>
+    <string name="phone_trial_left">Testzeit: noch %1$d Tage.</string>
+    <string name="phone_cooling">Das Handy ist zu warm, die Kamera pausiert.</string>
     <string name="refresh_failed">Aktualisieren fehlgeschlagen. Angezeigt werden die zuletzt geladenen Werte.</string>
 
     <string name="setup_expires_in">Einrichtungsfenster schließt in %1$d s</string>
