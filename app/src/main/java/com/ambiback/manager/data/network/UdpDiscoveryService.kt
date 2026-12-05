@@ -163,5 +163,6 @@ internal fun parseDiscoveryReply(json: String, sourceIp: String? = null): Device
         .firstOrNull { it != null && IpValidation.isValidIp(it) && it.trim() != "0.0.0.0" }
         ?.trim()
         ?: return null
-    return Device(id, mac.orEmpty(), name.orEmpty(), deviceIp, type.orEmpty(), version.orEmpty(), raw.ledStatus)
+    val address = IpValidation.withAnnouncedPort(deviceIp, raw.httpPort)
+    return Device(id, mac.orEmpty(), name.orEmpty(), address, type.orEmpty(), version.orEmpty(), raw.ledStatus)
 }

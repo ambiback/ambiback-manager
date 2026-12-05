@@ -156,7 +156,7 @@ fun FullControlWebView(
             },
             update = { view ->
                 val expectedUrl = fullControlUrl(deviceIp)
-                if (!view.url.orEmpty().contains("device=$deviceIp")) {
+                if (!hasDeviceParam(view.url.orEmpty(), deviceIp)) {
                     view.loadUrl(expectedUrl)
                 }
             },
@@ -223,8 +223,15 @@ private fun createBootstrappedIndexResponse(context: Context, deviceIp: String):
 }
 
 internal fun rewriteDeviceParam(url: String, correctIp: String): String {
-    val regex = Regex("([?&]device=)[^&#]*")
+    val regex = Regex("([?&]device=)([^&#]*)")
     return regex.replace(url) { match ->
-        "${match.groupValues[1]}$correctIp"
+        // The web app writes "ip%3Aport" for an address with a port: the same device, leave it
+        if (decodeColon(match.groupValues[2]) == correctIp) match.value else "${match.groupValues[1]}$correctIp"
     }
 }
+
+/** True when [url] names [deviceIp] in its device parameter, with the colon of a port encoded or not. */
+internal fun hasDeviceParam(url: String, deviceIp: String): Boolean =
+    Regex("[?&]device=([^&#]*)").findAll(url).any { decodeColon(it.groupValues[1]) == deviceIp }
+
+private fun decodeColon(value: String): String = value.replace("%3A", ":", ignoreCase = true)

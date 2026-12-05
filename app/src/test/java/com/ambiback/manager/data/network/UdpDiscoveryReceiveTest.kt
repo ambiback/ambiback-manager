@@ -87,6 +87,21 @@ class UdpDiscoveryReceiveTest {
     }
 
     @Test
+    fun announcedHttpPortBecomesPartOfTheAddress() {
+        // A phone running AmbiBack Cam: its web server is not on port 80
+        val phone = """{"DeviceID":"id1","DeviceIP":"10.0.0.5","HttpPort":"8080"}"""
+        assertEquals("10.0.0.5:8080", parseDiscoveryReply(phone)!!.deviceIp)
+        val number = """{"DeviceID":"id1","DeviceIP":"0.0.0.0","HttpPort":8081}"""
+        assertEquals("10.0.0.7:8081", parseDiscoveryReply(number, "10.0.0.7")!!.deviceIp)
+        val default = """{"DeviceID":"id1","DeviceIP":"10.0.0.5","HttpPort":"80"}"""
+        assertEquals("10.0.0.5", parseDiscoveryReply(default)!!.deviceIp)
+        for (bad in listOf("99999", "443", "", "abc", "-1")) {
+            val json = """{"DeviceID":"id1","DeviceIP":"10.0.0.5","HttpPort":"$bad"}"""
+            assertEquals(bad, "10.0.0.5", parseDiscoveryReply(json)!!.deviceIp)
+        }
+    }
+
+    @Test
     fun replyWithoutOptionalFieldsDoesNotLeaveNulls() {
         val device = parseDiscoveryReply("""{"DeviceID":"id1","DeviceIP":"10.0.0.5"}""")
         assertEquals("", device!!.deviceMac)
