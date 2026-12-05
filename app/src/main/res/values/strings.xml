@@ -78,6 +78,7 @@
     <string name="status_heap">Heap</string>
     <string name="device_key_title">Device key</string>
     <string name="device_key_desc">Needed for reboot, WPS and firmware updates in the browser.</string>
+    <string name="device_key_desc_phone">Set in AmbiBack Cam on the phone. Other apps need it to change the phone and its lamps.</string>
     <string name="show">Show</string>
     <string name="hide">Hide</string>
     <string name="copy">Copy</string>
@@ -107,6 +108,22 @@
     <string name="net_err_host">Invalid device address.</string>
     <string name="net_err_unknown">An unexpected error occurred.</string>
     <string name="net_err_no_id">The controller at %1$s did not return a valid device ID.</string>
+    <string name="net_err_key">The device key is missing or wrong.</string>
+    <string name="phone_key_title">Device key needed</string>
+    <string name="phone_key_text">This phone only accepts changes with its device key. You find the key in AmbiBack Cam on the Device page.</string>
+    <string name="phone_key_label">Device key</string>
+    <string name="phone_key_confirm">Unlock</string>
+    <string name="phone_key_wrong">This is not the device key of the phone.</string>
+    <string name="phone_light_on">Light on</string>
+    <string name="phone_light_paused">Light paused</string>
+    <string name="status_battery">Battery</string>
+    <string name="status_battery_charging" translatable="false">%1$d %% ⚡</string>
+    <string name="status_battery_value" translatable="false">%1$d %%</string>
+    <string name="status_lamps">Lamps on</string>
+    <string name="status_fps" translatable="false">FPS</string>
+    <string name="phone_free_left">Free mode: the light stops in %1$d min.</string>
+    <string name="phone_trial_left">Trial: %1$d days left.</string>
+    <string name="phone_cooling">The phone is too warm, the camera pauses.</string>
     <string name="refresh_failed">Could not refresh. Showing the last loaded values.</string>
 
     <!-- Setup (provisioning) -->

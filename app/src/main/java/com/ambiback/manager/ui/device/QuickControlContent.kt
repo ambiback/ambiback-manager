@@ -40,6 +40,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.SnackbarHost
@@ -157,6 +158,14 @@ fun QuickControlContent(
                     snackbarHostState = snackbarHostState
                 )
             }
+        }
+        if (uiState.keyNeeded) {
+            PhoneKeyDialog(
+                error = uiState.keyError,
+                checking = uiState.keyChecking,
+                onSubmit = viewModel::submitKey,
+                onDismiss = viewModel::dismissKey
+            )
         }
         SnackbarHost(
             hostState = snackbarHostState,
@@ -331,7 +340,13 @@ private fun QuickControlForm(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = stringResource(if (isOn) R.string.leds_on else R.string.leds_off),
+                    text = stringResource(
+                        when {
+                            config.isPhone -> if (isOn) R.string.phone_light_on else R.string.phone_light_paused
+                            isOn -> R.string.leds_on
+                            else -> R.string.leds_off
+                        }
+                    ),
                     style = MaterialTheme.typography.bodyLarge
                 )
                 Switch(
@@ -462,9 +477,9 @@ private fun QuickControlForm(
         }
 
         // Diagnostic figures come after the controls: people open this screen to change the light.
-        status?.let { StatusCard(it) }
+        status?.let { if (config.isPhone) PhoneStatusCard(it) else StatusCard(it) }
 
-        claimKey?.let { DeviceKeyCard(it, snackbarHostState) }
+        claimKey?.let { DeviceKeyCard(it, config.isPhone, snackbarHostState) }
 
         // Room for the snackbar so it never covers the last control.
         Spacer(Modifier.height(72.dp))
@@ -473,7 +488,7 @@ private fun QuickControlForm(
 
 /** Shows the pairing key, which the browser UI needs for protected actions. */
 @Composable
-private fun DeviceKeyCard(claimKey: String, snackbarHostState: SnackbarHostState) {
+private fun DeviceKeyCard(claimKey: String, phone: Boolean, snackbarHostState: SnackbarHostState) {
     val clipboard = LocalClipboardManager.current
     val scope = rememberCoroutineScope()
     val copiedMessage = stringResource(R.string.device_key_copied)
@@ -482,7 +497,7 @@ private fun DeviceKeyCard(claimKey: String, snackbarHostState: SnackbarHostState
     ControlSection(title = stringResource(R.string.device_key_title)) {
         Column(modifier = Modifier.padding(horizontal = 16.dp)) {
             Text(
-                stringResource(R.string.device_key_desc),
+                stringResource(if (phone) R.string.device_key_desc_phone else R.string.device_key_desc),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -535,6 +550,93 @@ private fun StatusCard(status: DeviceStatus) {
             }
         }
     }
+}
+
+/** A phone running AmbiBack Cam: battery and lamps instead of heap and network frames. */
+@Composable
+private fun PhoneStatusCard(status: DeviceStatus) {
+    AppCard(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp)
+    ) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Text(stringResource(R.string.status_title), style = MaterialTheme.typography.titleMedium)
+            Spacer(Modifier.height(8.dp))
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                StatusMetric(
+                    stringResource(R.string.status_battery),
+                    status.battery?.let {
+                        stringResource(
+                            if (status.charging == 1) R.string.status_battery_charging else R.string.status_battery_value,
+                            it
+                        )
+                    } ?: "—"
+                )
+                StatusMetric(
+                    stringResource(R.string.status_lamps),
+                    status.receivers?.let { "${status.receiversOn ?: 0}/$it" } ?: "—"
+                )
+                StatusMetric(stringResource(R.string.status_fps), status.fpsLedOut.toString())
+                StatusMetric(
+                    stringResource(R.string.status_wifi),
+                    if (status.wifiSignal != 0) "${status.wifiSignal} dBm" else "—"
+                )
+            }
+            val notes = buildList {
+                if (status.cooling == 1) add(stringResource(R.string.phone_cooling))
+                when (status.license) {
+                    "limited" -> status.sessionLeft?.takeIf { it > 0 }?.let {
+                        add(stringResource(R.string.phone_free_left, (it + 59) / 60))
+                    }
+                    "trial" -> status.trialDays?.let { add(stringResource(R.string.phone_trial_left, it)) }
+                }
+            }
+            notes.forEach { note ->
+                Spacer(Modifier.height(8.dp))
+                Text(note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+    }
+}
+
+/** Asks for the device key of a phone; stays open until the phone accepted the key. */
+@Composable
+private fun PhoneKeyDialog(
+    error: String?,
+    checking: Boolean,
+    onSubmit: (String) -> Unit,
+    onDismiss: () -> Unit
+) {
+    var typed by rememberSaveable { mutableStateOf("") }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.phone_key_title)) },
+        text = {
+            Column {
+                Text(stringResource(R.string.phone_key_text))
+                Spacer(Modifier.height(12.dp))
+                OutlinedTextField(
+                    value = typed,
+                    onValueChange = { new -> typed = new.filter { it in '0'..'9' || it in 'a'..'z' || it in 'A'..'Z' }.take(32) },
+                    label = { Text(stringResource(R.string.phone_key_label)) },
+                    singleLine = true,
+                    isError = error != null,
+                    supportingText = error?.let { { Text(it) } },
+                    enabled = !checking,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = { onSubmit(typed) }, enabled = !checking && typed.isNotEmpty()) {
+                Text(stringResource(R.string.phone_key_confirm))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
+        }
+    )
 }
 
 @Composable
