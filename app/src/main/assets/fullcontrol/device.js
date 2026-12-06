@@ -17,6 +17,6 @@
   var s = document.createElement('script')
   s.type = 'module'
   s.crossOrigin = 'anonymous'
-  s.src = base + "assets/index-3YDjM7iX.js"
+  s.src = base + "assets/index-CDJJ8oDH.js"
   document.head.appendChild(s)
 })()
