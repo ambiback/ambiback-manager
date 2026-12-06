@@ -1,0 +1,2 @@
+- The "Full Control" tab shows the web interface without a second header and with the new Live section.
+- On older Android WebViews the TV preview and the spacing are right.
