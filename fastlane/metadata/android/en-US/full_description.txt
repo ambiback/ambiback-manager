@@ -1,0 +1,16 @@
+<p>AmbiBack Manager sets up and controls <a href="https://www.ambiback.de/en/">AmbiBack</a> devices: ESP32-based bias lighting that makes LED strips and Philips Hue lights glow in the colours at the edge of your TV picture.</p>
+<p><b>Set up without a cable</b></p>
+<ul>
+<li>Finds new devices and puts them on your Wi-Fi, by entering the Wi-Fi details or with WPS</li>
+<li>Pairs with each device and stores a device key, so only you can change Wi-Fi, reboot or update it</li>
+<li>Finds devices already on your network automatically, or adds them by IP address</li>
+</ul>
+<p><b>Control</b></p>
+<ul>
+<li>Switch the light on and off, change mode, brightness and colour</li>
+<li>Scenes and ambient effects</li>
+<li>Full control with the embedded AmbiBack web interface, including the camera view and TV corners</li>
+<li>Manage and flash devices over USB (CP210x, CH340, FTDI)</li>
+</ul>
+<p>The app talks only to AmbiBack devices on your local network. It needs no account and no cloud. German and English interface.</p>
+<p>AmbiBack is a free DIY project. Firmware, web interface and this app are free software under the GPL 3. There are no ready-made devices and no product support. Parts list and build guides: <a href="https://www.ambiback.de/en/diy/">ambiback.de</a>.</p>

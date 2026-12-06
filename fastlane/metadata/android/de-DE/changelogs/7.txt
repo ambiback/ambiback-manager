@@ -1,0 +1,2 @@
+- Der Reiter „Erweitert“ zeigt die Weboberfläche ohne zweite Kopfzeile und mit dem neuen Bereich Live.
+- Auf älteren Android-WebViews stimmen die Vorschau des Fernsehers und die Abstände.
