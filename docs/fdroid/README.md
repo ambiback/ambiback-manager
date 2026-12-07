@@ -19,13 +19,13 @@ F-Droid builds everything from source, including the Full Control view. Since 1.
 
 ## Reproducible build
 
-The F-Droid build is identical to the signed APK of the GitHub release (checked for 1.7; 1.8 was not, because two UI files had CRLF line endings, fixed in 1.8.1). The recipe therefore names that APK as `binary` and its certificate in `AllowedAPKSigningKeys`. F-Droid builds the app, compares it with the GitHub APK and then ships the APK with our signature. Users can switch between the GitHub and the F-Droid APK without uninstalling.
+The F-Droid build is identical to the signed APK of the GitHub release: `fdroid build` on 2026-12-07 confirmed it for 1.7 and 1.8.1. 1.8 was not, because two UI files had CRLF line endings. The recipe therefore names that APK as `binary` and its certificate in `AllowedAPKSigningKeys`. F-Droid builds the app, compares it with the GitHub APK and then ships the APK with our signature. Users can switch between the GitHub and the F-Droid APK without uninstalling.
 
 This only works while every release stays reproducible: build the release on GitHub Actions as before, keep the committed assets in step with the submodule (Gradle refuses a CRLF checkout of it), and do not change the signing key.
 
 ## Steps
 
-1. Release 1.8.1 (tag `v1.8.1`) and put the full commit hash of the tag into `commit`.
+1. For a new first submission: release, and put the full commit hash of the tag into `commit` (done for 1.8.1).
 2. Test with the image `registry.gitlab.com/fdroid/fdroidserver:buildserver-trixie`: `fdroid lint com.ambiback.manager`, `fdroid rewritemeta com.ambiback.manager` and `fdroid build -v -l com.ambiback.manager`. The build must end with "compared built binary to supplied reference binary successfully".
 3. Fork fdroiddata on GitLab (the fork must be public), create a branch `com.ambiback.manager` and add the recipe.
 4. Push the branch and open a merge request titled "New app: AmbiBack Manager" with the text from `MERGE_REQUEST.md`.
