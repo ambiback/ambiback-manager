@@ -1,0 +1,3 @@
+- Handy mit der App AmbiBack Cam: wird gefunden, auch auf eigenem Port, und lässt sich steuern: Licht an oder pausiert, Akku, Lampen, Bilder pro Sekunde und WLAN.
+- Die Warnung vor flackernden Gesundheits-Szenen lässt sich abschalten und unter Einstellungen wieder einschalten.
+- „Erweitert“: eigene Symbole und größere Tippflächen bei den Lampen, Seiten für das Handy.

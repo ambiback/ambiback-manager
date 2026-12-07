@@ -25,7 +25,7 @@ F-Droid signs the APK with its own key. Users cannot update between the GitHub A
 
 ## Steps
 
-1. Release a version that contains `-PambibackUiDir` (1.6 does not), for example 1.7 with versionCode 8, and add `fastlane/metadata/android/*/changelogs/8.txt`.
+1. Release 1.7 (versionCode 8), the first version that contains `-PambibackUiDir`. Its changelog is `fastlane/metadata/android/*/changelogs/8.txt`.
 2. Update `versionName`, `versionCode`, `commit` and the `ambiback-ui@` commit in `com.ambiback.manager.yml`.
 3. Fork fdroiddata on GitLab, copy both files, and check locally with `fdroid lint com.ambiback.manager` and `fdroid build -v -l com.ambiback.manager` (needs fdroidserver).
 4. Open a merge request against fdroiddata. Expect review questions about the npm build of the web interface.
