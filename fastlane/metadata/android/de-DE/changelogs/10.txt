@@ -1,0 +1,1 @@
+- Keine sichtbaren Änderungen. Die eingebettete Weboberfläche wird jetzt auf jedem Betriebssystem Byte für Byte gleich gebaut, damit F-Droid die App reproduzierbar bauen kann.

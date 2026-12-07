@@ -1,0 +1,1 @@
+- No visible changes. The embedded web interface is now built byte for byte the same on every operating system, so F-Droid can build the app reproducibly.
