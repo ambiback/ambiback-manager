@@ -1,0 +1,33 @@
+README.de.md
+  s_5e8a32162282f6::t_ed7d073dbeefb8 13
+README.md
+  s_5e8a32162282f6::t_5313fc7ce7d79a 13
+app/build.gradle
+  s_5e8a32162282f6::t_d4d769d0628324 50-51
+docs/BENUTZERHANDBUCH.md
+  s_5e8a32162282f6::t_4182bfae180f52 5
+docs/fdroid/README.md
+  s_5e8a32162282f6::t_fc021160efe5d7 22,24,28
+docs/fdroid/com.ambiback.manager.yml
+  s_5e8a32162282f6::t_d8d3a5671fac3e 2,19-21,40-41
+fastlane/metadata/android/de-DE/changelogs/10.txt
+  s_5e8a32162282f6::t_8bbaf616b288b1 1
+fastlane/metadata/android/en-US/changelogs/10.txt
+  s_5e8a32162282f6::t_46d2bddd28cf40 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c3f3cf97743292294120522954a11808ed865688",
+  "prompts": {},
+  "sessions": {
+    "s_5e8a32162282f6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ca81796-f2cf-463b-ad2c-7b4a90b0db50",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Andre Lorbach <1675286+alorbach@users.noreply.github.com>"
+    }
+  }
+}
