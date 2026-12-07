@@ -1,0 +1,25 @@
+README.de.md
+  s_5e8a32162282f6::t_7cf13ef0162a58 45,51-52
+README.md
+  s_5e8a32162282f6::t_20c4ae69ecf6bf 45,51-52
+app/build.gradle
+  s_5e8a32162282f6::t_10d2fa6280d7d4 108-109,111,129,134-135
+docs/fdroid/README.md
+  s_5e8a32162282f6::t_6c4ef3c14c75e6 41-64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "209323f9df438fbce3748b0116eb97b8e8c61196",
+  "prompts": {},
+  "sessions": {
+    "s_5e8a32162282f6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ca81796-f2cf-463b-ad2c-7b4a90b0db50",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Andre Lorbach <1675286+alorbach@users.noreply.github.com>"
+    }
+  }
+}
