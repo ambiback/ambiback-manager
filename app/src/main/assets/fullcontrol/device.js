@@ -8,7 +8,7 @@
     root.id = 'root'
     document.body.appendChild(root)
   }
-  ["assets/index-TkIaPmYS.css"].forEach(function (href) {
+  ["assets/index-DGXMJYFC.css"].forEach(function (href) {
     var l = document.createElement('link')
     l.rel = 'stylesheet'
     l.href = base + href
@@ -17,6 +17,6 @@
   var s = document.createElement('script')
   s.type = 'module'
   s.crossOrigin = 'anonymous'
-  s.src = base + "assets/index-CX2uzrja.js"
+  s.src = base + "assets/index-iXAYIYJT.js"
   document.head.appendChild(s)
 })()
