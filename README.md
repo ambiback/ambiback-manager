@@ -42,11 +42,13 @@ Requires JDK 17 or newer and the Android SDK with API level 34.
 ./gradlew testDebugUnitTest
 ```
 
-The full-control interface is included prebuilt in `app/src/main/assets/fullcontrol/`. To regenerate it from the current `ambiback-ui` (requires Git and Node.js):
+The full-control interface is included prebuilt in `app/src/main/assets/fullcontrol/`. Its source is the git submodule `ambiback-ui/`, pinned to the UI version the app embeds. To regenerate the assets from it (requires Git and Node.js 20.19 or newer):
 
 ```sh
 ./gradlew assembleDebug -PsyncAmbibackUi
 ```
+
+To move to a newer UI, check out the wanted commit in `ambiback-ui/`, rebuild with `-PsyncAmbibackUi` and commit the submodule together with the assets.
 
 If your firmware uses a custom `AMBIBACK_AP_PASSWORD_SEED`, build the app with the same value:
 

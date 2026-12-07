@@ -1,0 +1,3 @@
+[submodule "ambiback-ui"]
+	path = ambiback-ui
+	url = https://github.com/ambiback/ambiback-ui.git

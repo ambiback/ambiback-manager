@@ -38,3 +38,27 @@ On 2026-12-07 with the image `registry.gitlab.com/fdroid/fdroidserver:buildserve
 3. Answer review questions. Likely topics: the npm build of the web interface, and srclib versus git submodule for ambiback-ui.
 
 For later releases nothing needs to be done: the F-Droid bot finds new `v*` tags and adds them, as long as the release is reproducible and has a changelog.
+
+## From the next release on: submodule instead of srclib
+
+Since the commit after 1.7, ambiback-ui is a git submodule in `ambiback-ui/`, and `gradle.properties` no longer pins a JDK. For the first release with these changes, the build entry becomes simpler, and later releases need no manual work because the submodule commit travels with the tag:
+
+```yaml
+  - versionName: '<version>'
+    versionCode: <code>
+    commit: <full hash of the tag>
+    subdir: app
+    submodules: true
+    sudo:
+      - apt-get update
+      - apt-get install -y nodejs npm
+    gradle:
+      - yes
+    binary: https://github.com/ambiback/ambiback-manager/releases/download/v%v/ambiback-manager-%v-vc%c.apk
+    rm:
+      - app/src/main/assets/fullcontrol
+    gradleprops:
+      - syncAmbibackUi
+```
+
+`srclibs/ambiback-ui.yml` is then no longer needed. If the app is submitted before that release, the 1.7 entry above stays as it is; the F-Droid bot would copy its srclib pin to new versions, so the first submodule release needs this entry by hand.

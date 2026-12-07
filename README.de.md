@@ -42,11 +42,13 @@ Voraussetzungen sind JDK 17 oder neuer und das Android SDK mit API-Level 34.
 ./gradlew testDebugUnitTest
 ```
 
-Die Full-Control-Oberfläche liegt fertig gebaut in `app/src/main/assets/fullcontrol/`. So wird sie aus dem aktuellen `ambiback-ui` neu erzeugt (dafür werden Git und Node.js benötigt):
+Die Full-Control-Oberfläche liegt fertig gebaut in `app/src/main/assets/fullcontrol/`. Ihre Quelle ist das Git-Submodul `ambiback-ui/`, festgelegt auf die Version, die die App enthält. So werden die Dateien daraus neu erzeugt (dafür werden Git und Node.js ab 20.19 benötigt):
 
 ```sh
 ./gradlew assembleDebug -PsyncAmbibackUi
 ```
+
+Für eine neuere Oberfläche den gewünschten Commit in `ambiback-ui/` auschecken, mit `-PsyncAmbibackUi` neu bauen und das Submodul zusammen mit den Dateien committen.
 
 Nutzt deine Firmware einen eigenen `AMBIBACK_AP_PASSWORD_SEED`, muss die App mit demselben Wert gebaut werden:
 
