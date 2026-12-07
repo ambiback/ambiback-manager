@@ -1,0 +1,33 @@
+.gitattributes
+  s_a693de8e77e04c::t_6162e7fd8f8020 3-4
+app/build.gradle
+  s_5e8a32162282f6::t_bb0437be53febc 135-138,152-167
+app/src/main/assets/fullcontrol/icon.svg
+  s_5e8a32162282f6::t_a7083cc251de1b 1-16
+app/src/main/assets/fullcontrol/next/index.html
+  s_5e8a32162282f6::t_94db9381b2afef 1-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d95986458bf65688ec974d947577d48ccce80026",
+  "prompts": {},
+  "sessions": {
+    "s_5e8a32162282f6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ca81796-f2cf-463b-ad2c-7b4a90b0db50",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Andre Lorbach <1675286+alorbach@users.noreply.github.com>"
+    },
+    "s_a693de8e77e04c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2266b-0024-7113-8909-9c79ab9cae59",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Andre Lorbach <1675286+alorbach@users.noreply.github.com>"
+    }
+  }
+}
