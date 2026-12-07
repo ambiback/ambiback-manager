@@ -1,5 +1,5 @@
 # Draft recipe for https://gitlab.com/fdroid/fdroiddata (metadata/com.ambiback.manager.yml).
-# Tested with fdroid lint and fdroid build (buildserver-trixie image) on 2026-12-07.
+# Build entry for 1.8: ambiback-ui comes from the git submodule. Replace commit with the full hash of v1.8.
 Categories:
   - Connectivity
   - System
@@ -16,10 +16,11 @@ RepoType: git
 Repo: https://github.com/ambiback/ambiback-manager.git
 
 Builds:
-  - versionName: '1.7'
-    versionCode: 8
-    commit: ba2340f8bce55a9d2f37e3ed301c6e9ddd2aa3d8
+  - versionName: '1.8'
+    versionCode: 9
+    commit: v1.8
     subdir: app
+    submodules: true
     sudo:
       - apt-get update
       - apt-get install -y nodejs npm
@@ -27,13 +28,8 @@ Builds:
       - yes
     binary: 
       https://github.com/ambiback/ambiback-manager/releases/download/v%v/ambiback-manager-%v-vc%c.apk
-    srclibs:
-      - ambiback-ui@11aa40b5d04ec2a8713a507724328b1596232c7e
     rm:
       - app/src/main/assets/fullcontrol
-    prebuild:
-      - sed -i -e '/org.gradle.java.home/d' ../gradle.properties
-      - echo "ambibackUiDir=$$ambiback-ui$$" >> ../gradle.properties
     gradleprops:
       - syncAmbibackUi
 
@@ -41,5 +37,5 @@ AllowedAPKSigningKeys: b1c1cc6af58dcb37708b2450fa63f01fbbfd49afe6bd861ce2120a972
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags ^v[0-9.]+$
-CurrentVersion: '1.7'
-CurrentVersionCode: 8
+CurrentVersion: '1.8'
+CurrentVersionCode: 9

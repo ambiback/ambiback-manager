@@ -10,8 +10,7 @@ AmbiBack devices so far needed a browser and a known IP address. The app is the 
 
 ## Notes for reviewers
 
-- The "Full Control" tab embeds the web interface from https://github.com/ambiback/ambiback-ui. The recipe deletes the prebuilt copy in `app/src/main/assets/fullcontrol` and builds it from the `ambiback-ui` srclib with npm (Vite).
-- `prebuild` removes `org.gradle.java.home` from `gradle.properties` (a local developer path) and points the build to the srclib.
+- The "Full Control" tab embeds the web interface from https://github.com/ambiback/ambiback-ui, included as the git submodule `ambiback-ui/`. The recipe deletes the prebuilt copy in `app/src/main/assets/fullcontrol` and builds it from the submodule with npm (Vite).
 - `usb-serial-for-android` comes from JitPack; all other dependencies are from Maven Central and Google.
 - Reproducible build: the F-Droid build is identical to the APK of the GitHub release, so the recipe uses `binary` and `AllowedAPKSigningKeys`.
 - Tested locally with `buildserver-trixie`: `fdroid lint`, `fdroid rewritemeta` and `fdroid build` pass, including the comparison with the reference binary.
@@ -30,7 +29,7 @@ AmbiBack devices so far needed a browser and a known IP address. The app is the 
 * [x] No store texts or images in fdroiddata.
 * [x] Releases are tagged and auto update is enabled.
 * [x] Issue tracker and AuthorName are set.
-* [ ] External repos as git submodules: ambiback-ui is a srclib, because the app repo does not include it as a submodule. Happy to switch if preferred.
+* [x] External repos are git submodules (ambiback-ui).
 * [x] Reproducible builds are enabled.
 * [x] `commit` is the full hash.
 
