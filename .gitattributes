@@ -1,2 +1,4 @@
 # Keep the Unix launcher runnable on Linux and macOS
 gradlew text eol=lf
+# Built web UI: keep the bytes exactly as built so the APK stays reproducible
+app/src/main/assets/fullcontrol/** -text

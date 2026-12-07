@@ -132,7 +132,10 @@ tasks.register('syncAmbibackUiRepo') {
 
     doLast {
         // Never fetches a newer UI: to update it, check out another commit in ambiback-ui/ and commit the submodule.
-        runCommand(['git', 'submodule', 'update', '--init', 'ambiback-ui'], rootProject.projectDir)
+        // core.autocrlf=false: a CRLF checkout on Windows would build different assets than Linux
+        // and break the reproducible F-Droid build.
+        runCommand(['git', '-c', 'core.autocrlf=false', 'submodule', 'update', '--init', 'ambiback-ui'], rootProject.projectDir)
+        runCommand(['git', 'config', 'core.autocrlf', 'false'], ambibackUiCheckoutDir)
     }
 }
 
@@ -146,6 +149,22 @@ tasks.register('buildAmbibackUi') {
     outputs.dir(ambibackUiDistDir)
 
     doLast {
+        if (new File(ambibackUiCheckoutDir, '.git').exists()) {
+            def eol = new ByteArrayOutputStream()
+            exec {
+                commandLine 'git', 'ls-files', '--eol'
+                workingDir ambibackUiCheckoutDir
+                standardOutput = eol
+            }
+            def converted = eol.toString('UTF-8').readLines().findAll { it.startsWith('i/lf') && it.contains('w/crlf') }
+            if (converted) {
+                throw new GradleException(
+                    "${ambibackUiCheckoutDir} has files checked out with CRLF line endings (${converted.size()}, e.g. ${converted[0].split('\t')[-1]}). " +
+                    "The assets would then differ from a Linux build. Fix: git -C ambiback-ui config core.autocrlf false && " +
+                    "git -C ambiback-ui rm --cached -r -q . && git -C ambiback-ui reset --hard"
+                )
+            }
+        }
         runCommand([npmExecutable, 'install'], ambibackUiCheckoutDir)
         // The UI itself targets current browsers. Phones with Android 8-10 that never updated
         // their WebView (Chrome 64-74) cannot parse that, so the copy for the app is lowered.
