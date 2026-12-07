@@ -1,0 +1,2 @@
+- "Full Control": new settings for the device Wi-Fi, for relaying to other devices and a smooth fade (firmware 0.5.243 or newer). A hint warns that turning off 802.11b rates can make a weak link worse.
+- For a phone with AmbiBack Cam, "Full Control" shows the live camera picture.

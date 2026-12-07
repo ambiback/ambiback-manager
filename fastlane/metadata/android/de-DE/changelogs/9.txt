@@ -1,0 +1,2 @@
+- „Erweitert“: neue Einstellungen für das WLAN des Geräts, für die Weitergabe an andere Geräte und ein weiches Überblenden (ab Firmware 0.5.243). Ein Hinweis warnt, wenn das Abschalten der 802.11b-Raten eine schwache Verbindung verschlechtert.
+- Bei einem Handy mit AmbiBack Cam zeigt „Erweitert“ das Live-Kamerabild.
