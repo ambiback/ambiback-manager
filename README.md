@@ -12,7 +12,7 @@ A user guide with screenshots is available in German: [Benutzerhandbuch](docs/BE
 
 - Version 1.6, Android 8.0 (API 26) or newer.
 - CI builds the app and runs the unit tests and lint on every change.
-- **The app has not been tested on a real device or with real AmbiBack hardware.**
+- Tested on a real phone with real AmbiBack hardware: setup, pairing and control.
 - AmbiBack devices have not been on sale for around five years. This repository is for DIY use and further development, with no product support. More at [ambiback.de](https://www.ambiback.de/).
 
 ## Features

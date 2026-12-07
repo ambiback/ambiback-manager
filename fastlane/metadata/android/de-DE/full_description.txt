@@ -1,0 +1,16 @@
+<p>AmbiBack Manager richtet <a href="https://www.ambiback.de/">AmbiBack</a>-Geräte ein und steuert sie: eine Hintergrundbeleuchtung mit ESP32, die LED-Streifen und Philips-Hue-Lampen in den Farben am Rand des Fernsehbilds leuchten lässt.</p>
+<p><b>Einrichten ohne Kabel</b></p>
+<ul>
+<li>Findet neue Geräte und bringt sie ins WLAN, mit WLAN-Name und Passwort oder per WPS</li>
+<li>Koppelt sich mit jedem Gerät und speichert einen Geräteschlüssel. Nur damit lassen sich WLAN, Neustart und Updates ändern</li>
+<li>Findet Geräte im Netz selbst oder fügt sie per IP-Adresse hinzu</li>
+</ul>
+<p><b>Steuern</b></p>
+<ul>
+<li>Licht ein- und ausschalten, Modus, Helligkeit und Farbe wählen</li>
+<li>Szenen und Ambient-Effekte</li>
+<li>Volle Kontrolle mit der eingebauten AmbiBack-Weboberfläche, auch Kamerabild und Ecken des Fernsehers</li>
+<li>Geräte per USB verwalten und flashen (CP210x, CH340, FTDI)</li>
+</ul>
+<p>Die App spricht nur mit AmbiBack-Geräten im lokalen Netz. Sie braucht kein Konto und keine Cloud. Oberfläche auf Deutsch und Englisch.</p>
+<p>AmbiBack ist ein kostenloses Selbstbau-Projekt. Firmware, Weboberfläche und diese App sind freie Software unter der GPL 3. Fertige Geräte und Produktsupport gibt es nicht. Teileliste und Anleitungen: <a href="https://www.ambiback.de/selbstbau/">ambiback.de</a>.</p>

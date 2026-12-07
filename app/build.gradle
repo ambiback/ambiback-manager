@@ -106,7 +106,10 @@ android {
 }
 
 def ambibackUiRepoUrl = 'https://github.com/ambiback/ambiback-ui.git'
-def ambibackUiCheckoutDir = file("${rootProject.projectDir}/.external/ambiback-ui")
+// -PambibackUiDir=<path> builds from an existing ambiback-ui checkout and never clones or fetches it.
+// F-Droid uses this with the ambiback-ui srclib, so the build needs no git access to GitHub.
+def ambibackUiDirProp = project.findProperty('ambibackUiDir')?.toString()
+def ambibackUiCheckoutDir = ambibackUiDirProp ? file(ambibackUiDirProp) : file("${rootProject.projectDir}/.external/ambiback-ui")
 def ambibackUiDistDir = new File(ambibackUiCheckoutDir, 'dist')
 def fullControlAssetsDir = file("${projectDir}/src/main/assets/fullcontrol")
 def isWindows = System.properties['os.name'].toLowerCase(Locale.ROOT).contains('windows')
@@ -125,7 +128,7 @@ def runCommand = { List<String> command, File cwd ->
 tasks.register('syncAmbibackUiRepo') {
     group = 'ambiback'
     description = 'Clones or updates the ambiback-ui checkout used by the Full Control tab. Opt-in via -PsyncAmbibackUi.'
-    onlyIf { syncAmbibackUi }
+    onlyIf { syncAmbibackUi && !ambibackUiDirProp }
     // Always refresh when explicitly requested; a static outputs.dir would skip fetch/reset.
     outputs.upToDateWhen { false }
 
