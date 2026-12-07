@@ -3,7 +3,7 @@ import java.util.Locale
 
 plugins {
     id 'com.android.application'
-    id 'org.jetbrains.kotlin.android'
+    id 'org.jetbrains.kotlin.plugin.compose'
     id 'com.google.dagger.hilt.android'
     id 'com.google.devtools.ksp'
 }
@@ -40,7 +40,7 @@ if (!hasReleaseSigning && releaseSigningParts.any { !it.isEmpty() }) {
 }
 
 android {
-    namespace 'com.ambiback.manager'
+    namespace = 'com.ambiback.manager'
     compileSdk 34
 
     defaultConfig {
@@ -53,7 +53,7 @@ android {
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
-            useSupportLibrary true
+            useSupportLibrary = true
         }
     }
 
@@ -72,7 +72,7 @@ android {
     buildTypes {
         release {
             minifyEnabled true
-            shrinkResources true
+            shrinkResources = true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             if (hasReleaseSigning) {
                 signingConfig signingConfigs.release
@@ -85,17 +85,9 @@ android {
         targetCompatibility JavaVersion.VERSION_17
     }
 
-    kotlinOptions {
-        jvmTarget = '17'
-    }
-
     buildFeatures {
-        compose true
-        buildConfig true
-    }
-
-    composeOptions {
-        kotlinCompilerExtensionVersion '1.5.15'
+        compose = true
+        buildConfig = true
     }
 
     packaging {
@@ -115,8 +107,15 @@ def isWindows = System.properties['os.name'].toLowerCase(Locale.ROOT).contains('
 def npmExecutable = isWindows ? 'npm.cmd' : 'npm'
 def syncAmbibackUi = project.hasProperty('syncAmbibackUi')
 
+// Project.exec is gone in Gradle 9: run commands through the injected ExecOperations
+interface InjectedExecOps {
+    @javax.inject.Inject
+    ExecOperations getExecOps()
+}
+def execOps = project.objects.newInstance(InjectedExecOps).execOps
+
 def runCommand = { List<String> command, File cwd ->
-    exec {
+    execOps.exec {
         commandLine command
         if (cwd != null) {
             workingDir cwd
@@ -269,8 +268,10 @@ dependencies {
     implementation 'androidx.webkit:webkit:1.11.0'
 
     // Hilt DI
-    implementation 'com.google.dagger:hilt-android:2.51.1'
-    ksp 'com.google.dagger:hilt-android-compiler:2.51.1'
+    implementation 'com.google.dagger:hilt-android:2.61'
+    ksp 'com.google.dagger:hilt-android-compiler:2.61'
+    // Hilt 2.61 reads Kotlin metadata only up to 2.4: give its processor the reader of Kotlin 2.5
+    ksp 'org.jetbrains.kotlin:kotlin-metadata-jvm:2.5.0'
     implementation 'androidx.hilt:hilt-navigation-compose:1.2.0'
 
     // Coroutines
