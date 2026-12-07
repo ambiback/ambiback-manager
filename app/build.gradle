@@ -150,7 +150,7 @@ tasks.register('buildAmbibackUi') {
     doLast {
         if (new File(ambibackUiCheckoutDir, '.git').exists()) {
             def eol = new ByteArrayOutputStream()
-            exec {
+            execOps.exec {
                 commandLine 'git', 'ls-files', '--eol'
                 workingDir ambibackUiCheckoutDir
                 standardOutput = eol
