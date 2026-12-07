@@ -105,11 +105,10 @@ android {
     }
 }
 
-def ambibackUiRepoUrl = 'https://github.com/ambiback/ambiback-ui.git'
-// -PambibackUiDir=<path> builds from an existing ambiback-ui checkout and never clones or fetches it.
-// F-Droid uses this with the ambiback-ui srclib, so the build needs no git access to GitHub.
+// ambiback-ui is a git submodule in ambiback-ui/; its commit is the UI version the app embeds.
+// -PambibackUiDir=<path> builds from another existing checkout instead and never touches git.
 def ambibackUiDirProp = project.findProperty('ambibackUiDir')?.toString()
-def ambibackUiCheckoutDir = ambibackUiDirProp ? file(ambibackUiDirProp) : file("${rootProject.projectDir}/.external/ambiback-ui")
+def ambibackUiCheckoutDir = ambibackUiDirProp ? file(ambibackUiDirProp) : file("${rootProject.projectDir}/ambiback-ui")
 def ambibackUiDistDir = new File(ambibackUiCheckoutDir, 'dist')
 def fullControlAssetsDir = file("${projectDir}/src/main/assets/fullcontrol")
 def isWindows = System.properties['os.name'].toLowerCase(Locale.ROOT).contains('windows')
@@ -127,34 +126,13 @@ def runCommand = { List<String> command, File cwd ->
 
 tasks.register('syncAmbibackUiRepo') {
     group = 'ambiback'
-    description = 'Clones or updates the ambiback-ui checkout used by the Full Control tab. Opt-in via -PsyncAmbibackUi.'
+    description = 'Checks out the ambiback-ui submodule at the commit recorded in this repository. Opt-in via -PsyncAmbibackUi.'
     onlyIf { syncAmbibackUi && !ambibackUiDirProp }
-    // Always refresh when explicitly requested; a static outputs.dir would skip fetch/reset.
     outputs.upToDateWhen { false }
 
     doLast {
-        ambibackUiCheckoutDir.parentFile.mkdirs()
-
-        if (!ambibackUiCheckoutDir.exists()) {
-            runCommand(['git', 'clone', '--depth', '1', ambibackUiRepoUrl, ambibackUiCheckoutDir.absolutePath], rootProject.projectDir)
-            return
-        }
-
-        if (!new File(ambibackUiCheckoutDir, '.git').exists()) {
-            throw new GradleException("Existing path is not a git checkout: ${ambibackUiCheckoutDir}")
-        }
-
-        // Fast-forward only — never reset --hard so local tracked edits are preserved.
-        runCommand(['git', 'fetch', '--depth', '1', 'origin'], ambibackUiCheckoutDir)
-        try {
-            runCommand(['git', 'merge', '--ff-only', 'FETCH_HEAD'], ambibackUiCheckoutDir)
-        } catch (GradleException e) {
-            throw new GradleException(
-                "ambiback-ui checkout cannot fast-forward (local commits or dirty history). " +
-                "Resolve or re-clone ${ambibackUiCheckoutDir} before -PsyncAmbibackUi.",
-                e
-            )
-        }
+        // Never fetches a newer UI: to update it, check out another commit in ambiback-ui/ and commit the submodule.
+        runCommand(['git', 'submodule', 'update', '--init', 'ambiback-ui'], rootProject.projectDir)
     }
 }
 
