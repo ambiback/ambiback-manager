@@ -1,0 +1,3 @@
+- Phone with the AmbiBack Cam app: found even on its own port, and you can control it: light on or paused, battery, lamps, frames per second and Wi-Fi.
+- The warning before flickering health scenes can be switched off, and back on in Settings.
+- "Full Control": own icons and larger touch targets for lamps, pages for the phone.

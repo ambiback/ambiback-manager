@@ -26,7 +26,7 @@ Builds:
     gradle:
       - yes
     srclibs:
-      - ambiback-ui@c48bc2a
+      - ambiback-ui@11aa40b5d04ec2a8713a507724328b1596232c7e
     rm:
       - app/src/main/assets/fullcontrol
     gradleprops:
