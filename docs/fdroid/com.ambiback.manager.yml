@@ -1,5 +1,5 @@
 # Draft recipe for https://gitlab.com/fdroid/fdroiddata (metadata/com.ambiback.manager.yml).
-# Not submitted yet. Fill in the commit hashes of the release tag before submitting.
+# Tested with fdroid lint and fdroid build (buildserver-trixie image) on 2026-12-07.
 Categories:
   - Connectivity
   - System
@@ -18,20 +18,26 @@ Repo: https://github.com/ambiback/ambiback-manager.git
 Builds:
   - versionName: '1.7'
     versionCode: 8
-    commit: v1.7
+    commit: ba2340f8bce55a9d2f37e3ed301c6e9ddd2aa3d8
     subdir: app
     sudo:
       - apt-get update
-      - apt-get install -y npm
+      - apt-get install -y nodejs npm
     gradle:
       - yes
+    binary: 
+      https://github.com/ambiback/ambiback-manager/releases/download/v%v/ambiback-manager-%v-vc%c.apk
     srclibs:
       - ambiback-ui@11aa40b5d04ec2a8713a507724328b1596232c7e
     rm:
       - app/src/main/assets/fullcontrol
+    prebuild:
+      - sed -i -e '/org.gradle.java.home/d' ../gradle.properties
+      - echo "ambibackUiDir=$$ambiback-ui$$" >> ../gradle.properties
     gradleprops:
       - syncAmbibackUi
-      - ambibackUiDir=$$ambiback-ui$$
+
+AllowedAPKSigningKeys: b1c1cc6af58dcb37708b2450fa63f01fbbfd49afe6bd861ce2120a9724b2e3e6
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags ^v[0-9.]+$
