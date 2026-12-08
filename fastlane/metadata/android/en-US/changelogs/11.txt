@@ -1,0 +1,2 @@
+- Full Control now sets every lamp an Android phone with AmbiBack Cam sends to: zones, brightness and colours of each Hue light and each Nanoleaf panel, plus lowest brightness, delay and smoothing.
+- The camera picture keeps its own shape.
