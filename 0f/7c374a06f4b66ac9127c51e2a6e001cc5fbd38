@@ -1,0 +1,23 @@
+app/src/main/assets/fullcontrol/assets/index-BAv3unhc.js
+  s_039231c72aaed2::t_f15fe7b46ffd7e 1-10
+app/src/main/assets/fullcontrol/device.js
+  s_039231c72aaed2::t_f15fe7b46ffd7e 20
+app/src/main/assets/fullcontrol/index.html
+  s_039231c72aaed2::t_f15fe7b46ffd7e 12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0f7c374a06f4b66ac9127c51e2a6e001cc5fbd38",
+  "prompts": {},
+  "sessions": {
+    "s_039231c72aaed2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "15d126e1-583b-45a4-aa33-f08a7391081a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Andre Lorbach <1675286+alorbach@users.noreply.github.com>"
+    }
+  }
+}
