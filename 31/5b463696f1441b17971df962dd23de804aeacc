@@ -1,0 +1,25 @@
+app/src/main/assets/fullcontrol/assets/index-CKt_s7LW.js
+  s_039231c72aaed2::t_f4a2b6b16fe9fe 1-10
+app/src/main/assets/fullcontrol/assets/index-DuEUpxjh.css
+  s_039231c72aaed2::t_f4a2b6b16fe9fe 1
+app/src/main/assets/fullcontrol/index.html
+  s_039231c72aaed2::t_f4a2b6b16fe9fe 12-13
+app/src/main/assets/fullcontrol/device.js
+  s_039231c72aaed2::t_f4a2b6b16fe9fe 11,20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "315b463696f1441b17971df962dd23de804aeacc",
+  "prompts": {},
+  "sessions": {
+    "s_039231c72aaed2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "15d126e1-583b-45a4-aa33-f08a7391081a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Andre Lorbach <1675286+alorbach@users.noreply.github.com>"
+    }
+  }
+}
