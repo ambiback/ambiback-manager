@@ -1,0 +1,1 @@
+- Full Control für ein Android-Handy mit AmbiBack Cam 0.2 und 0.3: Farben und Schwarzwert messen, Ecken in einem laufenden Film suchen, eigener Hue-Bereich, Start beim Öffnen der App, Weitwinkel-Objektiv und Zoom.

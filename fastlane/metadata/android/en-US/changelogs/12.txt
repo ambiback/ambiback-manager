@@ -1,0 +1,1 @@
+- Full Control for an Android phone with AmbiBack Cam 0.2 and 0.3: colours and black level measurement, corner search in a running film, own Hue area, start when the app is opened, wide-angle lens and zoom.
