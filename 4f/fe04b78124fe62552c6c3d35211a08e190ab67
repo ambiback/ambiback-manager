@@ -1,0 +1,19 @@
+app/build.gradle
+  s_44fa3ee64388b6::t_ee2f05fe331903 1-300
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4ffe04b78124fe62552c6c3d35211a08e190ab67",
+  "prompts": {},
+  "sessions": {
+    "s_44fa3ee64388b6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f6d7eda0-26bb-48ad-b045-d0c1ab916ce0",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Andre Lorbach <1675286+alorbach@users.noreply.github.com>"
+    }
+  }
+}
