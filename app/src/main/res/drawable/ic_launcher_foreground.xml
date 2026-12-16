@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The AmbiBack icon of AmbiBack PC: colour dots and TV -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:translateX="23.365" android:translateY="24.244" android:scaleX="0.23934" android:scaleY="0.23934">
+        <path
+            android:fillColor="#CC0000"
+            android:pathData="M133.40,43.20 A19.80,19.80 0 1,0 173.00,43.20 A19.80,19.80 0 1,0 133.40,43.20 Z" />
+        <path
+            android:fillColor="#FF9900"
+            android:pathData="M81.30,45.80 A18.00,18.00 0 1,0 117.30,45.80 A18.00,18.00 0 1,0 81.30,45.80 Z" />
+        <path
+            android:fillColor="#FFCC00"
+            android:pathData="M41.60,73.20 A16.80,16.80 0 1,0 75.20,73.20 A16.80,16.80 0 1,0 41.60,73.20 Z" />
+        <path
+            android:fillColor="#009900"
+            android:pathData="M22.50,113.10 A15.20,15.20 0 1,0 52.90,113.10 A15.20,15.20 0 1,0 22.50,113.10 Z" />
+        <path
+            android:fillColor="#0099CC"
+            android:pathData="M23.20,153.60 A14.00,14.00 0 1,0 51.20,153.60 A14.00,14.00 0 1,0 23.20,153.60 Z" />
+        <path
+            android:fillColor="#003399"
+            android:pathData="M39.10,187.00 A12.80,12.80 0 1,0 64.70,187.00 A12.80,12.80 0 1,0 39.10,187.00 Z" />
+        <path
+            android:fillColor="#6600CC"
+            android:pathData="M64.00,209.60 A11.00,11.00 0 1,0 86.00,209.60 A11.00,11.00 0 1,0 64.00,209.60 Z" />
+        <path
+            android:fillColor="#7F7F7F"
+            android:pathData="M77.50,98.50 Q77.50,85.50 90.38,83.77 L220.62,66.23 Q233.50,64.50 233.50,77.50 L233.50,198.50 Q233.50,211.50 220.60,209.93 L90.40,194.07 Q77.50,192.50 77.50,179.50 Z" />
+        <path
+            android:fillColor="#7F7F7F"
+            android:pathData="M100.19,211.19 L198.19,225.19 A5.75,5.75 0 0,0 199.81,213.81 L101.81,199.81 A5.75,5.75 0 0,0 100.19,211.19 Z" />
+    </group>
+</vector>
