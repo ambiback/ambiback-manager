@@ -1,0 +1,27 @@
+app/src/main/res/values/colors.xml
+  s_44fa3ee64388b6::t_39dcda4f64899b 3-4
+app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+  s_44fa3ee64388b6::t_39dcda4f64899b 4
+app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+  s_44fa3ee64388b6::t_39dcda4f64899b 4
+app/src/main/res/drawable/ic_launcher_monochrome.xml
+  s_44fa3ee64388b6::t_39dcda4f64899b 2,8-36
+app/src/main/res/drawable/ic_launcher_foreground.xml
+  s_44fa3ee64388b6::t_39dcda4f64899b 1-37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "857e879c9b5b48ece1c13afe9554d0e5129f5406",
+  "prompts": {},
+  "sessions": {
+    "s_44fa3ee64388b6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f6d7eda0-26bb-48ad-b045-d0c1ab916ce0",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Andre Lorbach <1675286+alorbach@users.noreply.github.com>"
+    }
+  }
+}
