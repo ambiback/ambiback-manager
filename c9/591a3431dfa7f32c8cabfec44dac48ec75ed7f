@@ -1,0 +1,33 @@
+app/src/main/assets/fullcontrol/index.html
+  s_44fa3ee64388b6::t_fb953276781837 12
+app/src/main/assets/fullcontrol/device.js
+  s_44fa3ee64388b6::t_fb953276781837 20
+app/src/main/assets/fullcontrol/assets/index-C84ld_NX.js
+  s_44fa3ee64388b6::t_fb953276781837 1-10
+ambiback-ui
+  s_039231c72aaed2::t_db6fc185f23ee6 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c9591a3431dfa7f32c8cabfec44dac48ec75ed7f",
+  "prompts": {},
+  "sessions": {
+    "s_039231c72aaed2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "15d126e1-583b-45a4-aa33-f08a7391081a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Andre Lorbach <1675286+alorbach@users.noreply.github.com>"
+    },
+    "s_44fa3ee64388b6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f6d7eda0-26bb-48ad-b045-d0c1ab916ce0",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Andre Lorbach <1675286+alorbach@users.noreply.github.com>"
+    }
+  }
+}
