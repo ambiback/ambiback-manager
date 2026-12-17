@@ -1,0 +1,2 @@
+- Neues App-Symbol: das klassische AmbiBack-Symbol von AmbiBack PC.
+- Full Control für ein Android-Handy mit AmbiBack Cam 0.8: Lizenz und Geräteschlüssel, genutzter Bildrand getrennt für oben/unten und links/rechts, Helligkeit bis 400 %, Live-Seite mit Status, Verlauf und Sektorfarben, Anordnung, Einzelfarbe und Helligkeit jeder Lampe.
