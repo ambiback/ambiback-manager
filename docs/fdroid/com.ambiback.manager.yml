@@ -1,5 +1,5 @@
 # Draft recipe for https://gitlab.com/fdroid/fdroiddata (metadata/com.ambiback.manager.yml).
-# Build entry for 1.8.4: ambiback-ui comes from the git submodule. Replace commit with the full hash of v1.8.4.
+# Build entry for 1.8.4: ambiback-ui comes from the git submodule.
 Categories:
   - Connectivity
   - System
@@ -18,7 +18,7 @@ Repo: https://github.com/ambiback/ambiback-manager.git
 Builds:
   - versionName: 1.8.4
     versionCode: 13
-    commit: v1.8.4
+    commit: ebbd2d688ababa61bec943cfc0b8967215409b4f
     subdir: app
     submodules: true
     sudo:
