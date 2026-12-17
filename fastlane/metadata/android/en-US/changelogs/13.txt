@@ -1,0 +1,2 @@
+- New app icon: the classic AmbiBack icon of AmbiBack PC.
+- Full Control for an Android phone with AmbiBack Cam 0.8: licence and device key, used picture edge separate for top/bottom and left/right, brightness up to 400 %, Live page with status, history and sector colours, layout, single colour and brightness of each lamp.
