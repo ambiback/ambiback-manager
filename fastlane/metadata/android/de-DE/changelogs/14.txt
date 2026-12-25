@@ -1,0 +1,3 @@
+- Govee-Lampen: Lampen einrichten, die der AmbiBack-Controller selbst steuert (Controller-Firmware ab 0.5.246).
+- Kamera-Controller: Live-Video auf der Seite Kamera und im Fernseher der Seite Licht, Lupe zum Setzen der TV-Ecken.
+- Android-Handy mit AmbiBack Cam: Belichtung nur nach dem Fernsehbild.
