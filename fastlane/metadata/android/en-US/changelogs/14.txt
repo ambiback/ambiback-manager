@@ -1,0 +1,3 @@
+- Govee lights: set up lights that the AmbiBack controller drives itself (controller firmware 0.5.246 or newer).
+- Camera controllers: live video on the Camera page and on the TV of the Light page, loupe for setting the TV corners.
+- Android phone with AmbiBack Cam: exposure from the TV picture only.
