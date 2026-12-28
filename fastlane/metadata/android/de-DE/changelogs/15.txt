@@ -1,0 +1,2 @@
+- Android-Handy mit AmbiBack Cam: zwei Govee-Leisten (H6056, H6047) für links und rechts einstellen, mit Testlicht.
+- Zurückgesetzte Kameraeinstellungen eines Handys schalten „Belichtung nur nach dem TV-Bild“ wieder ein.

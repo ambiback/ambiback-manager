@@ -1,0 +1,2 @@
+- Android phone with AmbiBack Cam: set up two Govee bars (H6056, H6047) for left and right, with a test light.
+- Resetting the camera settings of a phone turns "exposure from the TV picture only" back on.
